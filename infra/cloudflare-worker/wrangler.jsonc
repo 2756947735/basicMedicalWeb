@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "basicmedical-url-router",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-04-17",
+  "routes": [
+    {
+      "pattern": "basicmedical.com/*",
+      "zone_name": "basicmedical.com"
+    },
+    {
+      "pattern": "www.basicmedical.com/*",
+      "zone_name": "basicmedical.com"
+    }
+  ],
+  "vars": {
+    "ORIGIN_BASE_URL": "https://origin.basicmedical.com"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "nav": {
+    "about": "About Us",
+    "products": "Products",
+    "news": "News",
+    "contact": "Contact Us"
+  },
+  "common": {
+    "learnMore": "Learn More",
+    "readMore": "Read More",
+    "viewProducts": "View Products",
+    "viewGloveProducts": "View Glove Products",
+    "viewAllNews": "View All News",
+    "requestQuote": "Request Quote",
+    "contact": "Contact",
+    "getInTouch": "Get in Touch",
+    "submit": "Submit",
+    "submitting": "Submitting...",
+    "sendMessage": "Send a Message",
+    "keyFeatures": "Key Features",
+    "certifications": "Certifications",
+    "departments": "Departments",
+    "followUs": "Follow us:",
+    "language": "Language"
+  },
+  "home": {
+    "hero": {
+      "slide1Eyebrow": "Stable Supply · Consistent Quality · Reliable Partnership",
+      "slide1Headline": "Your Trusted Disposable Gloves Manufacturer for Global Markets",
+      "slide1Subtitle": "State-of-the-art facilities in Vietnam and Indonesia serving healthcare providers worldwide",
+      "slide2Eyebrow": "Precision · Quality · Safety",
+      "slide2Headline": "Advanced Medical Glove Manufacturing",
+      "slide2Subtitle": "Automated production lines with stringent quality control ensuring the highest standards"
+    },
+    "about": {
+      "title": "About BASIC Medical",
+      "body": "With advanced production technologies, a rigorous quality management system, and a strong commitment to sustainability, <brand>BASIC Medical</brand> not only ensures safe and reliable protective products but also plays an active role in driving <brand>the high-quality development</brand> of the global protective equipment industry.",
+      "globalPresence": "Global Presence",
+      "globalPresenceBody": "Manufacturing facilities across Indonesia and Vietnam, with global distribution network",
+      "rdInvestment": "R&D Investment",
+      "rdInvestmentBody": "Ongoing commitment driving innovation, quality, and sustainability",
+      "qualityCertified": "Quality Certified",
+      "qualityCertifiedBody": "Possessing many international standard quality certifications"
+    },
+    "products": {
+      "title": "Our Products & Services",
+      "subtitle": "Comprehensive range of medical products designed to meet the highest standards of safety and quality",
+      "medicalTitle": "Disposable Medical Gloves",
+      "medicalDesc": "High-quality medical gloves designed to protect healthcare professionals and patients with reliable, hygienic, and comfortable barrier protection.",
+      "medicalFeatures": ["Medical grade", "Barrier protection", "Powder free", "Allergy friendly"],
+      "nonMedicalTitle": "Non-medical Gloves",
+      "nonMedicalDesc": "Durable non-medical gloves designed for everyday protection in food handling, cleaning, and beauty care.",
+      "nonMedicalFeatures": ["Comfortable and lightweight", "Abrasion and puncture resistant", "Multiple sizes and colors", "Powder-free and skin-friendly"]
+    },
+    "news": {
+      "title": "Latest News & Updates",
+      "subtitle": "Stay informed about our latest developments and industry insights"
+    },
+    "contactCta": {
+      "title": "Contact Us",
+      "subtitle": "Leading manufacturer of high-quality medical products with state-of-the-art facilities in Vietnam and Indonesia, serving healthcare providers worldwide.",
+      "formTitle": "We'd Love to Hear From You"
+    }
+  },
+  "about": {
+    "pageTitle": "About BASIC Medical",
+    "pageSubtitle": "Excellence in medical manufacturing, serving healthcare providers globally with innovative solutions and an unwavering commitment to quality.",
+    "ourStory": "Story",
+    "ourStoryPrefix": "Our",
+    "ourStoryBody1": "BASIC is an international enterprise specialising in disposable protective products. We are dedicated to delivering high-quality medical and non-medical gloves to customers worldwide, serving a wide range of sectors including healthcare, industrial manufacturing, food processing, and daily personal protection.",
+    "ourStoryBody2": "With state-of-the-art production technologies, a rigorous quality management system, and a strong commitment to sustainability, BASIC ensures that every product we deliver is safe, reliable, and responsibly made.",
+    "ourStoryQuote": "At BASIC, we protect what matters — your hands, your health, and your trust.",
+    "ourLeadership": "Leadership",
+    "education": "Education",
+    "ourValues": "Values",
+    "valuesSubtitle": "The principles that guide everything we do and shape our company culture",
+    "faqTitle1": "Frequently Asked",
+    "faqTitle2": "Questions",
+    "faqSubtitle": "Find answers to common questions about our products and services"
+  },
+  "contact": {
+    "pageTitle": "Contact Us",
+    "pageSubtitle": "Get in touch with our global team for inquiries, support, or partnership opportunities. We're here to help you succeed.",
+    "locationTitle": "Global manufacturing footprint",
+    "locationEyebrow": "Our Locations",
+    "form": {
+      "name": "Name",
+      "company": "Company Name",
+      "email": "Email",
+      "country": "Country/Region",
+      "product": "Products-Dropdown",
+      "phone": "WhatsApp Phone Number",
+      "requirements": "Requirements",
+      "selectProduct": "Select a product",
+      "success": "Thanks — your message has been received. We'll be in touch shortly.",
+      "error": "Something went wrong. Please try again or email info@basicmedical.com directly.",
+      "nameRequired": "Name is required",
+      "companyRequired": "Company name is required",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Invalid email",
+      "phoneRequired": "WhatsApp number is required"
+    }
+  },
+  "products": {
+    "pageTitle": "Products",
+    "pageSubtitle": "Comprehensive range of medical and non-medical disposable gloves manufactured to international standards.",
+    "basicGlovePageTitle": "Basic Glove Products",
+    "basicGlovePageSubtitle": "High-quality standard glove products manufactured with advanced technology and strict quality control for reliable medical use.",
+    "medicalNitrile": "Medical Nitrile Gloves",
+    "medicalNitrileDesc": "Custom glove manufacturing with your branding, specifications, and packaging requirements",
+    "oemTitle": "Your Brand, Our Manufacturing Excellence",
+    "oemDesc": "We partner with distributors, importers, and brand owners to deliver private-label disposable gloves at competitive volumes. Custom colors, packaging, branding, and specifications all available.",
+    "oemCta": "Discuss OEM Requirements",
+    "complianceTitle": "Standards we manufacture to",
+    "complianceEyebrow": "Quality & Compliance"
+  },
+  "news": {
+    "pageTitle": "News & Updates",
+    "pageSubtitle": "Stay informed about the latest developments, innovations, and achievements at BASIC Medical",
+    "backToAll": "← Back to all news",
+    "relatedTitle": "More from BASIC Medical"
+  },
+  "footer": {
+    "tagline": "Leading manufacturer of high-quality medical products.",
+    "col": {
+      "basic": "BASIC",
+      "about": "About Us",
+      "products": "Products",
+      "contact": "Contact"
+    },
+    "link": {
+      "introduction": "Introduction",
+      "productsServices": "Products & Services",
+      "news": "News",
+      "ourStory": "Our Story",
+      "ourValues": "Our Values",
+      "faq": "FAQ",
+      "basicGlove": "Basic Glove",
+      "oemServices": "OEM Services",
+      "location": "Location",
+      "contactUs": "Contact Us"
+    },
+    "rights": "© 2025 BASIC Medical. All rights reserved.",
+    "privacy": "Privacy Policy"
+  },
+  "notFound": {
+    "eyebrow": "404 · Page Not Found",
+    "title": "We couldn't find that page",
+    "body": "The link may be broken or the page may have moved. Try one of these instead:",
+    "home": "Go to Homepage",
+    "browseProducts": "Browse Products"
+  }
+}

@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  /* BASIC Medical brand palette — matched from live site */
+  --color-brand-primary: #e60012;
+  --color-brand-primary-hover: #cc000f;
+  --color-brand-dark: #0f172a;
+  --color-brand-white: #ffffff;
+
+  /* Page background alternates between white and warm pink tint on home */
+  --color-bg-warm: #fffafa;
+  --color-bg-subtle: #f4f4f4;
+
+  /* Top gradient bar colors (blue → red) */
+  --color-topbar-start: #3b82f6;
+  --color-topbar-end: #ef4444;
+
+  /* Footer navy */
+  --color-footer: #1a2238;
+
+  --color-success: #16a34a;
+  --color-error: #bf3836;
+
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-card-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+html,
+body {
+  color: var(--color-brand-dark);
+  background: var(--color-brand-white);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Red diagonal-line pattern background for inner page headers */
+.bg-red-diagonal {
+  background-color: #8b0014;
+  background-image:
+    linear-gradient(135deg, rgba(0,0,0,0.25) 25%, transparent 25%, transparent 50%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.25) 75%, transparent 75%, transparent),
+    linear-gradient(to right, #e60012, #8b0014);
+  background-size: 24px 24px, 100% 100%;
+  background-position: 0 0, 0 0;
+}

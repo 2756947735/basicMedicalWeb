@@ -1,0 +1,55 @@
+import type { Metadata } from 'next'
+import { GoogleTagManager } from '@next/third-parties/google'
+import './globals.css'
+
+export const metadata: Metadata = {
+  title: {
+    default: 'BASIC Medical — Medical Solutions & Disposable Gloves Manufacturer',
+    template: '%s | BASIC Medical',
+  },
+  description:
+    'Professional manufacturer of disposable gloves and supplier of medical consumables, delivering high-quality medical gloves and products to meet the safety and quality needs of healthcare providers worldwide.',
+  metadataBase: new URL('https://www.basicmedical.com'),
+  openGraph: {
+    siteName: 'BASIC Medical',
+    type: 'website',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  icons: {
+    icon: '/favicon.ico',
+  },
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  const enableThirdParty =
+    process.env.NODE_ENV === 'production' ||
+    process.env.NEXT_PUBLIC_ENABLE_THIRD_PARTY_IN_DEV === 'true'
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-TNGPR8KJ'
+  const hubspotPortalId = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID || '242572787'
+
+  return (
+    <html lang="en" className="h-full" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col antialiased">
+        {children}
+
+        {enableThirdParty && (
+          <>
+            <GoogleTagManager gtmId={gtmId} />
+            <script
+              src={`//js.hs-scripts.com/${hubspotPortalId}.js`}
+              async
+              defer
+            />
+          </>
+        )}
+      </body>
+    </html>
+  )
+}

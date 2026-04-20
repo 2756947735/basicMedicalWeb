@@ -1,0 +1,153 @@
+{
+  "nav": {
+    "about": "关于我们",
+    "products": "产品",
+    "news": "新闻动态",
+    "contact": "联系我们"
+  },
+  "common": {
+    "learnMore": "了解更多",
+    "readMore": "阅读全文",
+    "viewProducts": "查看产品",
+    "viewGloveProducts": "查看手套产品",
+    "viewAllNews": "全部新闻",
+    "requestQuote": "获取报价",
+    "contact": "联系",
+    "getInTouch": "联系我们",
+    "submit": "提交",
+    "submitting": "正在提交…",
+    "sendMessage": "发送留言",
+    "keyFeatures": "核心特性",
+    "certifications": "认证标准",
+    "departments": "部门",
+    "followUs": "关注我们:",
+    "language": "语言"
+  },
+  "home": {
+    "hero": {
+      "slide1Eyebrow": "稳定供应 · 品质如一 · 可靠合作",
+      "slide1Headline": "您值得信赖的全球一次性手套制造商",
+      "slide1Subtitle": "先进的越南与印尼生产基地，服务全球医疗客户",
+      "slide2Eyebrow": "精密 · 品质 · 安全",
+      "slide2Headline": "先进的医用手套制造",
+      "slide2Subtitle": "自动化生产线与严格的质量管控，确保最高标准"
+    },
+    "about": {
+      "title": "关于 BASIC Medical",
+      "body": "凭借先进的生产技术、严格的质量管理体系和对可持续发展的坚定承诺，<brand>BASIC Medical</brand> 不仅确保产品安全、可靠，更致力于推动全球防护用品行业的 <brand>高质量发展</brand>。",
+      "globalPresence": "全球布局",
+      "globalPresenceBody": "越南与印尼生产基地，辐射全球分销网络",
+      "rdInvestment": "持续研发投入",
+      "rdInvestmentBody": "持续投入驱动创新、品质与可持续发展",
+      "qualityCertified": "品质认证",
+      "qualityCertifiedBody": "持有多项国际标准质量认证"
+    },
+    "products": {
+      "title": "产品与服务",
+      "subtitle": "全方位的医用产品系列，符合最高安全与质量标准",
+      "medicalTitle": "一次性医用手套",
+      "medicalDesc": "高品质医用手套，为医护人员与患者提供可靠、卫生、舒适的屏障防护。",
+      "medicalFeatures": ["医用级", "屏障防护", "无粉", "抗过敏"],
+      "nonMedicalTitle": "非医用手套",
+      "nonMedicalDesc": "耐用的非医用手套，满足食品处理、清洁和美容等日常防护需求。",
+      "nonMedicalFeatures": ["舒适轻便", "耐磨耐刺", "多规格多颜色", "无粉亲肤"]
+    },
+    "news": {
+      "title": "最新动态",
+      "subtitle": "关注行业洞察与公司最新进展"
+    },
+    "contactCta": {
+      "title": "联系我们",
+      "subtitle": "专业的医疗耗材制造商，在越南与印尼拥有现代化生产基地，服务全球医疗机构。",
+      "formTitle": "我们期待您的来信"
+    }
+  },
+  "about": {
+    "pageTitle": "关于 BASIC Medical",
+    "pageSubtitle": "卓越的医用制造能力，以创新方案与对品质的坚定追求，服务全球医疗客户。",
+    "ourStory": "故事",
+    "ourStoryPrefix": "我们的",
+    "ourStoryBody1": "BASIC 是一家专注于一次性防护用品的国际化企业。我们致力于为全球客户提供高品质的医用与非医用手套，服务领域覆盖医疗、工业制造、食品加工和日常个人防护等多个行业。",
+    "ourStoryBody2": "凭借先进的生产技术、严格的质量管理体系和对可持续发展的承诺，BASIC 确保每一件产品都安全、可靠,并以负责任的方式制造。",
+    "ourStoryQuote": "在 BASIC，我们守护重要的一切 —— 您的双手、您的健康、您对我们的信任。",
+    "ourLeadership": "领导团队",
+    "education": "教育背景",
+    "ourValues": "价值观",
+    "valuesSubtitle": "指引我们所有行动并塑造企业文化的核心原则",
+    "faqTitle1": "常见",
+    "faqTitle2": "问题",
+    "faqSubtitle": "关于我们产品与服务的常见问答"
+  },
+  "contact": {
+    "pageTitle": "联系我们",
+    "pageSubtitle": "就咨询、支持或合作机会与我们的全球团队联系。我们期待与您同行。",
+    "locationTitle": "全球制造布局",
+    "locationEyebrow": "我们的基地",
+    "form": {
+      "name": "姓名",
+      "company": "公司名称",
+      "email": "邮箱",
+      "country": "国家/地区",
+      "product": "感兴趣的产品",
+      "phone": "WhatsApp 电话",
+      "requirements": "需求说明",
+      "selectProduct": "请选择产品",
+      "success": "感谢您的来信 —— 我们已收到,将尽快回复您。",
+      "error": "提交出错,请稍后重试,或发送邮件至 info@basicmedical.com。",
+      "nameRequired": "请填写姓名",
+      "companyRequired": "请填写公司名称",
+      "emailRequired": "请填写邮箱",
+      "emailInvalid": "邮箱格式有误",
+      "phoneRequired": "请填写 WhatsApp 电话"
+    }
+  },
+  "products": {
+    "pageTitle": "产品",
+    "pageSubtitle": "符合国际标准的医用与非医用一次性手套全系列产品。",
+    "basicGlovePageTitle": "Basic 手套系列",
+    "basicGlovePageSubtitle": "采用先进工艺与严格品控打造的高品质标准手套产品,满足可靠的医用需求。",
+    "medicalNitrile": "医用丁腈手套",
+    "medicalNitrileDesc": "按您的品牌、规格和包装要求进行定制化生产",
+    "oemTitle": "您的品牌 · 我们的制造实力",
+    "oemDesc": "我们与分销商、进口商及品牌方合作,以富竞争力的规模交付自有品牌一次性手套。颜色、包装、品牌、规格均支持定制。",
+    "oemCta": "洽谈 OEM 合作",
+    "complianceTitle": "我们遵循的制造标准",
+    "complianceEyebrow": "品质与合规"
+  },
+  "news": {
+    "pageTitle": "新闻动态",
+    "pageSubtitle": "了解 BASIC Medical 的最新进展、创新成果与行业成就",
+    "backToAll": "← 返回全部新闻",
+    "relatedTitle": "更多来自 BASIC Medical"
+  },
+  "footer": {
+    "tagline": "专业的医疗耗材制造商。",
+    "col": {
+      "basic": "BASIC",
+      "about": "关于我们",
+      "products": "产品",
+      "contact": "联系"
+    },
+    "link": {
+      "introduction": "公司简介",
+      "productsServices": "产品与服务",
+      "news": "新闻动态",
+      "ourStory": "我们的故事",
+      "ourValues": "价值观",
+      "faq": "常见问题",
+      "basicGlove": "Basic 手套",
+      "oemServices": "OEM 服务",
+      "location": "工厂位置",
+      "contactUs": "联系我们"
+    },
+    "rights": "© 2025 BASIC Medical. 版权所有。",
+    "privacy": "隐私政策"
+  },
+  "notFound": {
+    "eyebrow": "404 · 页面未找到",
+    "title": "找不到该页面",
+    "body": "链接可能已失效或页面已迁移。请从以下入口继续:",
+    "home": "返回首页",
+    "browseProducts": "浏览产品"
+  }
+}

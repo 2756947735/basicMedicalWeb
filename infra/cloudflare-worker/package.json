@@ -1,0 +1,14 @@
+{
+  "name": "basicmedical-cloudflare-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:rules": "node ../../scripts/build-worker-rules.mjs",
+    "dev": "pnpm run build:rules && wrangler dev",
+    "deploy": "pnpm run build:rules && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "packageManager": "pnpm@10.20.0"
+}

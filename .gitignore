@@ -1,0 +1,36 @@
+# Root-level ignores. Per-subdir gitignores also apply.
+
+# Node / pnpm
+node_modules/
+.pnpm-debug.log*
+npm-debug.log*
+
+# Build artifacts
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Env files (NEVER commit — contains API tokens)
+.env
+.env.local
+.env.*.local
+
+# Standalone Sanity Studio CLI output (we use embedded Studio in web/)
+/basicmedical/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Sanity
+.sanity/
+
+# Vercel
+.vercel/
+
+# Logs
+*.log
