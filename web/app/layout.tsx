@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
+import { PostHogProvider } from '@/components/analytics/PostHogProvider'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -34,11 +35,24 @@ export default function RootLayout({
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-TNGPR8KJ'
   const gaId = process.env.NEXT_PUBLIC_GA_ID || 'G-765NWHXRN8'
   const hubspotPortalId = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID || '242572787'
+  const posthogKey =
+    process.env.NEXT_PUBLIC_POSTHOG_KEY ||
+    'phc_uvqdZBA5vFizQuDXD8fz4KWxHcKLQfp3Uccvvyy3rjAA'
+  const posthogHost =
+    process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com'
+
+  const content = enableThirdParty ? (
+    <PostHogProvider apiKey={posthogKey} apiHost={posthogHost}>
+      {children}
+    </PostHogProvider>
+  ) : (
+    children
+  )
 
   return (
     <html lang="en" className="h-full" suppressHydrationWarning>
       <body className="min-h-full flex flex-col antialiased">
-        {children}
+        {content}
 
         {enableThirdParty && (
           <>
