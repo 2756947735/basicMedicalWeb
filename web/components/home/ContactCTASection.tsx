@@ -18,7 +18,7 @@ export default async function ContactCTASection() {
             className="relative min-h-[480px] rounded-lg overflow-hidden bg-cover bg-center"
             style={{
               backgroundImage:
-                'linear-gradient(135deg, rgba(230,0,18,0.05), rgba(59,130,246,0.08)), url(/images/contact/support.jpg), linear-gradient(135deg, #fdf2f2, #eff6ff)',
+                'linear-gradient(135deg, rgba(230,0,18,0.05), rgba(59,130,246,0.08)), url(/images/contact/support.webp), linear-gradient(135deg, #fdf2f2, #eff6ff)',
             }}
             role="img"
             aria-label="BASIC Medical support team"
