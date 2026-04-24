@@ -4,6 +4,7 @@ import { useTransition } from 'react'
 import { usePathname, useRouter } from '@/lib/i18n/navigation'
 import { useParams } from 'next/navigation'
 import { routing } from '@/lib/i18n/routing'
+import { track } from '@/lib/analytics/track'
 
 const LABEL: Record<string, string> = {
   en: 'EN',
@@ -18,6 +19,7 @@ export default function LocaleSwitcher({ currentLocale }: { currentLocale: strin
 
   const onChange = (next: string) => {
     if (next === currentLocale) return
+    track('language_switch', { from: currentLocale, to: next })
     startTransition(() => {
       // @ts-expect-error — dynamic route params forwarded as-is
       router.replace({ pathname, params }, { locale: next })

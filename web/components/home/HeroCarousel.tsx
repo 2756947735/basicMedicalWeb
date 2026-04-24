@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/lib/i18n/navigation'
+import { track } from '@/lib/analytics/track'
 
 const SLIDES = [
   {
@@ -65,6 +66,13 @@ export default function HeroCarousel() {
               </p>
               <Link
                 href="/products/basic-glove"
+                onClick={() =>
+                  track('cta_click', {
+                    location: 'hero_carousel',
+                    destination: '/products/basic-glove',
+                    slide_index: i,
+                  })
+                }
                 className="inline-flex items-center rounded-md bg-[color:var(--color-brand-primary)] hover:bg-[color:var(--color-brand-primary-hover)] text-white px-8 py-3 text-base font-medium transition-colors"
               >
                 {tCommon('viewGloveProducts')}

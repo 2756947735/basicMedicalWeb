@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useForm, type SubmitHandler } from 'react-hook-form'
 import { useTranslations } from 'next-intl'
+import { track } from '@/lib/analytics/track'
 
 type FormValues = {
   name: string
@@ -28,6 +29,9 @@ const PRODUCT_OPTIONS = [
 export default function ContactForm({ compact = false }: { compact?: boolean }) {
   const t = useTranslations('contact.form')
   const tCommon = useTranslations('common')
+  // Label lets us distinguish submissions from the homepage vs /contact page
+  // in GA/PostHog without code changes.
+  const formLocation = compact ? 'homepage_cta' : 'contact_page'
   const {
     register,
     handleSubmit,
@@ -86,14 +90,27 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
       if (!res.ok) {
         const body = await res.text().catch(() => '')
         console.error('[contact form submit] HubSpot error', res.status, body)
+        track('contact_form_submit_error', {
+          location: formLocation,
+          status: res.status,
+        })
         setStatus('error')
         return
       }
 
+      track('contact_form_submit', {
+        location: formLocation,
+        product: data.product || 'none',
+        has_country: Boolean(data.country),
+      })
       setStatus('success')
       reset()
     } catch (err) {
       console.error('[contact form submit] network error', err)
+      track('contact_form_submit_error', {
+        location: formLocation,
+        status: 'network_error',
+      })
       setStatus('error')
     }
   }

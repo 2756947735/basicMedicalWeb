@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/lib/i18n/navigation'
+import TrackedContactLink from '@/components/analytics/TrackedContactLink'
 
 const ENTITIES = [
   { region: 'SINGAPORE', name: 'BASIC INVESTMENT PET LTD' },
@@ -74,9 +75,14 @@ export default async function Footer() {
             </div>
             <div className="flex items-start gap-2 text-sm mb-4">
               <MailIcon />
-              <a href="mailto:info@basicmedical.com" className="hover:text-white">
+              <TrackedContactLink
+                href="mailto:info@basicmedical.com"
+                channel="email"
+                location="footer"
+                className="hover:text-white"
+              >
                 info@basicmedical.com
-              </a>
+              </TrackedContactLink>
             </div>
             <ul className="space-y-3 text-xs text-gray-400 mb-6">
               {ENTITIES.map((e) => (
@@ -90,24 +96,28 @@ export default async function Footer() {
             </ul>
             <div className="flex items-center gap-3">
               <span className="text-xs text-gray-400">{tCommon('followUs')}</span>
-              <a
+              <TrackedContactLink
                 href="https://www.facebook.com/profile.php?id=61578953051620"
+                channel="social"
+                location="footer_facebook"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
                 className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
               >
                 <Image src="/images/facebook.png" alt="Facebook" width={14} height={14} />
-              </a>
-              <a
+              </TrackedContactLink>
+              <TrackedContactLink
                 href="https://www.linkedin.com/company/basic-medical"
+                channel="social"
+                location="footer_linkedin"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
               >
                 <Image src="/images/linkedin.png" alt="LinkedIn" width={14} height={14} />
-              </a>
+              </TrackedContactLink>
             </div>
           </div>
 
