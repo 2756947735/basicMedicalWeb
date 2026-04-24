@@ -34,7 +34,9 @@ export default function RootLayout({
     process.env.NEXT_PUBLIC_ENABLE_THIRD_PARTY_IN_DEV === 'true'
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-TNGPR8KJ'
   const gaId = process.env.NEXT_PUBLIC_GA_ID || 'G-765NWHXRN8'
-  const hubspotPortalId = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID || '242572787'
+  const hubspotPortalId = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID || '245996233'
+  const hubspotScriptHost =
+    process.env.NEXT_PUBLIC_HUBSPOT_SCRIPT_HOST || 'js-na2.hs-scripts.com'
   const posthogKey =
     process.env.NEXT_PUBLIC_POSTHOG_KEY ||
     'phc_uvqdZBA5vFizQuDXD8fz4KWxHcKLQfp3Uccvvyy3rjAA'
@@ -59,7 +61,7 @@ export default function RootLayout({
             <GoogleTagManager gtmId={gtmId} />
             <GoogleAnalytics gaId={gaId} />
             <script
-              src={`//js.hs-scripts.com/${hubspotPortalId}.js`}
+              src={`//${hubspotScriptHost}/${hubspotPortalId}.js`}
               async
               defer
             />

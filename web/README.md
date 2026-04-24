@@ -36,4 +36,4 @@ node migrate.mjs          # scrape live basicmedical.com + seed Sanity
 | Service | ID | Purpose |
 |---|---|---|
 | GTM | `GTM-TNGPR8KJ` | Event tracking |
-| HubSpot | Portal `242572787` | Forms, CRM |
+| HubSpot | Portal `245996233` (NA2) | Forms, CRM, Chat |

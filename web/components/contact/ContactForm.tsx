@@ -37,7 +37,7 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle')
 
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
-    // TODO: wire to HubSpot Forms API (portal 242572787) once form ID is available.
+    // TODO: wire to HubSpot Forms API (portal 245996233) once form ID is available.
     await new Promise((r) => setTimeout(r, 600))
     console.log('[contact form submit]', data)
     setStatus('success')
