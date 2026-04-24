@@ -37,11 +37,64 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle')
 
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
-    // TODO: wire to HubSpot Forms API (portal 245996233) once form ID is available.
-    await new Promise((r) => setTimeout(r, 600))
-    console.log('[contact form submit]', data)
-    setStatus('success')
-    reset()
+    const portalId =
+      process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID || '245996233'
+    const formId =
+      process.env.NEXT_PUBLIC_HUBSPOT_CONTACT_FORM_ID ||
+      '279ceea0-f5b7-4c32-bd6f-f952530df2a0'
+
+    // HubSpot Forms Submissions API v3 — universal endpoint, auto-routes by portal.
+    const endpoint = `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formId}`
+
+    const fields: Array<{ objectTypeId: string; name: string; value: string }> = [
+      { objectTypeId: '0-1', name: 'firstname', value: data.name },
+      { objectTypeId: '0-1', name: 'company', value: data.company },
+      { objectTypeId: '0-1', name: 'email', value: data.email },
+      { objectTypeId: '0-1', name: 'phone', value: data.phone },
+    ]
+    if (data.country)
+      fields.push({ objectTypeId: '0-1', name: 'country', value: data.country })
+    if (data.product)
+      fields.push({
+        objectTypeId: '0-1',
+        name: 'product_interest',
+        value: data.product,
+      })
+    if (data.requirements)
+      fields.push({
+        objectTypeId: '0-1',
+        name: 'message',
+        value: data.requirements,
+      })
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fields,
+          context: {
+            pageUri:
+              typeof window !== 'undefined' ? window.location.href : undefined,
+            pageName:
+              typeof document !== 'undefined' ? document.title : undefined,
+          },
+        }),
+      })
+
+      if (!res.ok) {
+        const body = await res.text().catch(() => '')
+        console.error('[contact form submit] HubSpot error', res.status, body)
+        setStatus('error')
+        return
+      }
+
+      setStatus('success')
+      reset()
+    } catch (err) {
+      console.error('[contact form submit] network error', err)
+      setStatus('error')
+    }
   }
 
   const fieldCls =
