@@ -125,6 +125,7 @@ export const BUSINESS_ADVANTAGES_DATA: BusinessAdvantageData[] = [
       en: 'Our production lines are fully automated, with every process precisely controlled by a real-time monitoring system. Automation not only improves efficiency and production capacity, but also significantly reduces contamination risks, and enables full process traceability.',
       zh: '我们的生产线实现全自动化，每道工序由实时监控系统精准控制。自动化不仅提升效率和产能，还大幅降低污染风险，实现全流程可追溯。',
     },
+    image: { src: '/images/about/e-manufacture.webp', alt: 'Automated production' },
   },
   {
     step: 2,
@@ -134,6 +135,7 @@ export const BUSINESS_ADVANTAGES_DATA: BusinessAdvantageData[] = [
       en: 'Our logistics operations are equipped with automated inventory management. From order placement to final delivery, every step is optimized to minimize lead times and maximize customer satisfaction. We guarantee timely and safe delivery of gloves.',
       zh: '我们的物流体系配备自动化库存管理系统。从下单到最终交付，每个环节都经过优化，以缩短交付周期、提升客户满意度。我们承诺手套的及时与安全送达。',
     },
+    image: { src: '/images/about/e-logistics.webp', alt: 'Wisdom logistics' },
   },
   {
     step: 3,
@@ -143,6 +145,7 @@ export const BUSINESS_ADVANTAGES_DATA: BusinessAdvantageData[] = [
       en: 'At BASIC, we prioritize investment in research and development. Our R&D team continuously strives for breakthroughs in new material formulations, enhanced protective performance, and the development of environmentally friendly and biodegradable materials, ensuring our products consistently meet and exceed international standards.',
       zh: 'BASIC 高度重视研发投入。研发团队持续在新材料配方、强化防护性能以及环保和可生物降解材料开发方面寻求突破，确保产品始终达到甚至超越国际标准。',
     },
+    image: { src: '/images/about/e-rd.webp', alt: 'Emphasis on R&D' },
   },
 ]
 

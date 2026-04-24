@@ -190,6 +190,7 @@ function resolveBusinessAdvantage(a: BusinessAdvantageData, locale: Locale): Bus
     label: a.label[locale],
     heading: a.heading[locale],
     body: a.body[locale],
+    image: a.image,
   }
 }
 

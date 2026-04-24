@@ -120,6 +120,7 @@ export interface BusinessAdvantage {
   label: string
   heading: string
   body: string
+  image?: ImageRef
 }
 
 // ============================================================
@@ -202,6 +203,7 @@ export interface BusinessAdvantageData {
   label: Localized<string>
   heading: Localized<string>
   body: Localized<string>
+  image?: ImageRef
 }
 
 export interface CompanyEntityData {
