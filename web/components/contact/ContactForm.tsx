@@ -50,7 +50,8 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
       { objectTypeId: '0-1', name: 'firstname', value: data.name },
       { objectTypeId: '0-1', name: 'company', value: data.company },
       { objectTypeId: '0-1', name: 'email', value: data.email },
-      { objectTypeId: '0-1', name: 'phone', value: data.phone },
+      // Form binds the phone field to hs_whatsapp_phone_number, not plain `phone`.
+      { objectTypeId: '0-1', name: 'hs_whatsapp_phone_number', value: data.phone },
     ]
     if (data.country)
       fields.push({ objectTypeId: '0-1', name: 'country', value: data.country })
