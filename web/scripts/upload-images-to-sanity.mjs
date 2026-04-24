@@ -10,6 +10,7 @@ import { createClient } from '@sanity/client'
 import { createReadStream, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { execFileSync } from 'node:child_process'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -91,6 +92,64 @@ const TASKS = [
     file: 'public/images/about/founder.jpg',
     alt: 'Andy Birken',
   },
+
+  // Glove Products — images[] (ported from old www.basicmedical.com)
+  {
+    docId: 'glove-disposable-nitrile-exam-gloves',
+    field: 'images',
+    isArray: true,
+    url: 'https://www.basicmedical.com/uploads/2025/08/01/disposable-nitrile-exam-gloves.webp',
+    alt: 'Disposable Nitrile Exam Gloves',
+  },
+  {
+    docId: 'glove-synguard-ultra-nitrile-exam',
+    field: 'images',
+    isArray: true,
+    url: 'https://www.basicmedical.com/uploads/2025/08/01/synguard-ultra-nitrile-exam-gloves.webp',
+    alt: 'SYNGUARD Ultra Nitrile Exam Gloves',
+  },
+  {
+    docId: 'glove-synguard-pro-nitrile-exam',
+    field: 'images',
+    isArray: true,
+    url: 'https://www.basicmedical.com/uploads/2025/08/01/synguard-pro-nitrile-exam-gloves.webp',
+    alt: 'SYNGUARD Pro Nitrile Exam Gloves',
+  },
+  {
+    docId: 'glove-biodegradable-nitrile',
+    field: 'images',
+    isArray: true,
+    url: 'https://www.basicmedical.com/uploads/2025/08/01/biodegradable-nitrile-gloves.webp',
+    alt: 'Biodegradable Nitrile Gloves',
+  },
+  {
+    docId: 'glove-accelerator-free-nitrile',
+    field: 'images',
+    isArray: true,
+    url: 'https://www.basicmedical.com/uploads/2025/08/01/nitrile-gloves-accelerator-free.webp',
+    alt: 'Nitrile Gloves, Accelerator-Free',
+  },
+  {
+    docId: 'glove-sterile-nitrile-exam',
+    field: 'images',
+    isArray: true,
+    url: 'https://www.basicmedical.com/uploads/2025/08/01/sterile-nitrile-exam-gloves.webp',
+    alt: 'Sterile Nitrile Exam Gloves',
+  },
+  {
+    docId: 'glove-synguard-nitrile-exam',
+    field: 'images',
+    isArray: true,
+    url: 'https://www.basicmedical.com/uploads/2025/08/01/sterile-nitrile-exam-gloves.webp',
+    alt: 'Synguard Nitrile Exam Gloves',
+  },
+  {
+    docId: 'glove-synguard-nitrile-chemo-grade',
+    field: 'images',
+    isArray: true,
+    url: 'https://www.basicmedical.com/uploads/2025/08/01/sterile-nitrile-exam-gloves.webp',
+    alt: 'Synguard Nitrile Exam Gloves (Chemo-Grade)',
+  },
 ]
 
 async function alreadyHasValue(docId, field, isArray) {
@@ -105,6 +164,18 @@ async function uploadFile(absPath) {
   const filename = absPath.split(/[\\/]/).pop()
   const stream = createReadStream(absPath)
   const asset = await client.assets.upload('image', stream, { filename })
+  return asset._id
+}
+
+async function uploadFromUrl(url) {
+  // Node fetch has been unreliable in this env (DNS/TLS quirks hitting
+  // outbound); shell out to curl which has proven stable.
+  const buf = execFileSync('curl', ['-sSL', '--max-time', '30', url], {
+    maxBuffer: 50 * 1024 * 1024,
+  })
+  if (!buf || buf.length < 100) throw new Error(`Fetch ${url} returned empty`)
+  const filename = url.split('/').pop()
+  const asset = await client.assets.upload('image', buf, { filename })
   return asset._id
 }
 
@@ -131,16 +202,24 @@ async function run() {
   let failed = 0
 
   for (const task of TASKS) {
-    const abs = join(WEB_DIR, task.file)
     try {
       if (!FORCE && (await alreadyHasValue(task.docId, task.field, task.isArray))) {
         console.log(`⏭  ${task.docId}.${task.field} already populated — skip`)
         skipped++
         continue
       }
-      const assetId = await uploadFile(abs)
+      let assetId
+      let source
+      if (task.url) {
+        assetId = await uploadFromUrl(task.url)
+        source = task.url
+      } else {
+        const abs = join(WEB_DIR, task.file)
+        assetId = await uploadFile(abs)
+        source = task.file
+      }
       await patchField(task.docId, task.field, assetId, task.alt, task.isArray)
-      console.log(`✓  ${task.docId}.${task.field} ← ${task.file}`)
+      console.log(`✓  ${task.docId}.${task.field} ← ${source}`)
       uploaded++
     } catch (err) {
       console.error(`✗  ${task.docId}.${task.field} FAILED:`, err?.message || err)
