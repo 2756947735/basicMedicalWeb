@@ -1,10 +1,20 @@
 import type { Metadata } from 'next'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import PageHeader from '@/components/about/PageHeader'
+import { buildAlternates } from '@/lib/seo/alternates'
+import type { Locale } from '@/lib/i18n/routing'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'BASIC Medical privacy policy and data handling practices.',
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  return {
+    title: 'Privacy Policy',
+    description: 'BASIC Medical privacy policy and data handling practices.',
+    alternates: buildAlternates(locale as Locale, '/privacy'),
+  }
 }
 
 export default async function PrivacyPage({

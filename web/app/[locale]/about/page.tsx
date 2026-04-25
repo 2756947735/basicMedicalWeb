@@ -12,6 +12,8 @@ import {
   getLeadership,
   getValues,
 } from '@/lib/content/loaders'
+import { buildAlternates } from '@/lib/seo/alternates'
+import type { Locale } from '@/lib/i18n/routing'
 
 export async function generateMetadata({
   params,
@@ -23,6 +25,7 @@ export async function generateMetadata({
   return {
     title: t('pageTitle'),
     description: t('pageSubtitle'),
+    alternates: buildAlternates(locale as Locale, '/about'),
   }
 }
 

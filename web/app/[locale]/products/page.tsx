@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/lib/i18n/navigation'
 import PageHeader from '@/components/about/PageHeader'
+import { buildAlternates } from '@/lib/seo/alternates'
+import type { Locale } from '@/lib/i18n/routing'
 
 export async function generateMetadata({
   params,
@@ -10,7 +12,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'products' })
-  return { title: t('pageTitle'), description: t('pageSubtitle') }
+  return {
+    title: t('pageTitle'),
+    description: t('pageSubtitle'),
+    alternates: buildAlternates(locale as Locale, '/products'),
+  }
 }
 
 export default async function ProductsPage({

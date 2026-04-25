@@ -5,12 +5,13 @@ import { Link } from '@/lib/i18n/navigation'
 import ArticleBody from '@/components/news/ArticleBody'
 import ArticleCard from '@/components/news/ArticleCard'
 import { imgSrc, imgAlt } from '@/lib/content/image'
-import { routing } from '@/lib/i18n/routing'
+import { routing, type Locale } from '@/lib/i18n/routing'
 import {
   getAllArticleSlugs,
   getArticleBySlug,
   getArticles,
 } from '@/lib/content/loaders'
+import { buildAlternates } from '@/lib/seo/alternates'
 
 type Params = Promise<{ slug: string; locale: string }>
 
@@ -24,12 +25,13 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { slug } = await params
+  const { locale, slug } = await params
   const a = await getArticleBySlug(slug)
   if (!a) return {}
   return {
     title: a.seo?.title ?? a.title,
     description: a.seo?.description ?? a.excerpt,
+    alternates: buildAlternates(locale as Locale, `/news/${slug}`),
   }
 }
 

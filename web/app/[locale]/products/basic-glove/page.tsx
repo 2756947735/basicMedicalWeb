@@ -4,6 +4,8 @@ import { Link } from '@/lib/i18n/navigation'
 import PageHeader from '@/components/about/PageHeader'
 import SkuCard from '@/components/product/SkuCard'
 import { getCertifications, getGloveProducts } from '@/lib/content/loaders'
+import { buildAlternates } from '@/lib/seo/alternates'
+import type { Locale } from '@/lib/i18n/routing'
 
 export async function generateMetadata({
   params,
@@ -12,7 +14,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'products' })
-  return { title: t('basicGlovePageTitle'), description: t('basicGlovePageSubtitle') }
+  return {
+    title: t('basicGlovePageTitle'),
+    description: t('basicGlovePageSubtitle'),
+    alternates: buildAlternates(locale as Locale, '/products/basic-glove'),
+  }
 }
 
 export default async function BasicGlovePage({

@@ -40,11 +40,17 @@ export default function RootLayout({
   const posthogKey =
     process.env.NEXT_PUBLIC_POSTHOG_KEY ||
     'phc_uvqdZBA5vFizQuDXD8fz4KWxHcKLQfp3Uccvvyy3rjAA'
-  const posthogHost =
-    process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com'
+  // Same-origin reverse-proxy path, declared in next.config.ts.
+  const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST || '/ingest'
+  const posthogUiHost =
+    process.env.NEXT_PUBLIC_POSTHOG_UI_HOST || 'https://us.posthog.com'
 
   const content = enableThirdParty ? (
-    <PostHogProvider apiKey={posthogKey} apiHost={posthogHost}>
+    <PostHogProvider
+      apiKey={posthogKey}
+      apiHost={posthogHost}
+      uiHost={posthogUiHost}
+    >
       {children}
     </PostHogProvider>
   ) : (

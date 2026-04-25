@@ -3,6 +3,8 @@ import { setRequestLocale, getTranslations } from 'next-intl/server'
 import PageHeader from '@/components/about/PageHeader'
 import ArticleCard from '@/components/news/ArticleCard'
 import { getArticles } from '@/lib/content/loaders'
+import { buildAlternates } from '@/lib/seo/alternates'
+import type { Locale } from '@/lib/i18n/routing'
 
 export async function generateMetadata({
   params,
@@ -11,7 +13,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'news' })
-  return { title: t('pageTitle'), description: t('pageSubtitle') }
+  return {
+    title: t('pageTitle'),
+    description: t('pageSubtitle'),
+    alternates: buildAlternates(locale as Locale, '/news'),
+  }
 }
 
 export default async function NewsListPage({
