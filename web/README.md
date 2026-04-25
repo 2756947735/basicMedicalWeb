@@ -35,5 +35,6 @@ node migrate.mjs          # scrape live basicmedical.com + seed Sanity
 
 | Service | ID | Purpose |
 |---|---|---|
-| GTM | `GTM-TNGPR8KJ` | Event tracking |
+| GA4 | `G-765NWHXRN8` | Page views, events |
+| PostHog | `phc_uvqdZBA5...` (US, /ingest reverse-proxy) | Behavior, replays, web vitals |
 | HubSpot | Portal `245996233` (NA2) | Forms, CRM, Chat |

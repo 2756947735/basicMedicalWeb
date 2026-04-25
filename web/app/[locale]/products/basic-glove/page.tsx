@@ -5,6 +5,12 @@ import PageHeader from '@/components/about/PageHeader'
 import SkuCard from '@/components/product/SkuCard'
 import { getCertifications, getGloveProducts } from '@/lib/content/loaders'
 import { buildAlternates } from '@/lib/seo/alternates'
+import {
+  breadcrumbSchema,
+  productListSchema,
+  productSchema,
+} from '@/lib/seo/jsonld'
+import { JsonLd } from '@/components/seo/JsonLd'
 import type { Locale } from '@/lib/i18n/routing'
 
 export async function generateMetadata({
@@ -38,6 +44,17 @@ export default async function BasicGlovePage({
 
   return (
     <>
+      <JsonLd data={productListSchema(products, locale)} />
+      <JsonLd
+        data={breadcrumbSchema(locale, [
+          { name: 'Home', path: '' },
+          { name: tNav('products'), path: '/products' },
+          { name: 'Glove OEM', path: '/products/basic-glove' },
+        ])}
+      />
+      {products.map((p) => (
+        <JsonLd key={p.slug} data={productSchema(p, locale)} />
+      ))}
       <PageHeader
         title={t('basicGlovePageTitle')}
         subtitle={t('basicGlovePageSubtitle')}

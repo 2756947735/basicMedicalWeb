@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
+import { GoogleAnalytics } from '@next/third-parties/google'
 import { PostHogProvider } from '@/components/analytics/PostHogProvider'
 import './globals.css'
 
@@ -32,7 +32,6 @@ export default function RootLayout({
   const enableThirdParty =
     process.env.NODE_ENV === 'production' ||
     process.env.NEXT_PUBLIC_ENABLE_THIRD_PARTY_IN_DEV === 'true'
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-TNGPR8KJ'
   const gaId = process.env.NEXT_PUBLIC_GA_ID || 'G-765NWHXRN8'
   const hubspotPortalId = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID || '245996233'
   const hubspotScriptHost =
@@ -64,7 +63,6 @@ export default function RootLayout({
 
         {enableThirdParty && (
           <>
-            <GoogleTagManager gtmId={gtmId} />
             <GoogleAnalytics gaId={gaId} />
             <script
               src={`//${hubspotScriptHost}/${hubspotPortalId}.js`}

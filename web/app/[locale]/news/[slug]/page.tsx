@@ -12,6 +12,8 @@ import {
   getArticles,
 } from '@/lib/content/loaders'
 import { buildAlternates } from '@/lib/seo/alternates'
+import { articleSchema, breadcrumbSchema } from '@/lib/seo/jsonld'
+import { JsonLd } from '@/components/seo/JsonLd'
 
 type Params = Promise<{ slug: string; locale: string }>
 
@@ -61,6 +63,14 @@ export default async function ArticleDetailPage({ params }: { params: Params }) 
 
   return (
     <>
+      <JsonLd data={articleSchema(article, locale)} />
+      <JsonLd
+        data={breadcrumbSchema(locale, [
+          { name: 'Home', path: '' },
+          { name: tNav('news'), path: '/news' },
+          { name: article.title, path: `/news/${article.slug}` },
+        ])}
+      />
       <header className="bg-gradient-to-b from-gray-900 to-black text-white py-16 md:py-20">
         <div className="max-w-4xl mx-auto px-6">
           <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/60">

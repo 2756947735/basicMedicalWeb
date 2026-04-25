@@ -58,9 +58,18 @@ export default function HeroCarousel() {
               <p className="text-lg sm:text-xl text-gray-200 mb-4 font-medium">
                 {t(s.eyebrowKey)}
               </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-                {t(s.headlineKey)}
-              </h1>
+              {/* Only the first slide gets an <h1>; secondary slides use <h2>
+                * to keep the page-level heading hierarchy SEO-clean (one H1
+                * per page). Both slides remain visually identical. */}
+              {i === 0 ? (
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                  {t(s.headlineKey)}
+                </h1>
+              ) : (
+                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                  {t(s.headlineKey)}
+                </h2>
+              )}
               <p className="text-base sm:text-lg text-gray-100 mb-8 max-w-2xl mx-auto leading-relaxed">
                 {t(s.subtitleKey)}
               </p>

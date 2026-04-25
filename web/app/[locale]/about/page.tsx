@@ -13,6 +13,8 @@ import {
   getValues,
 } from '@/lib/content/loaders'
 import { buildAlternates } from '@/lib/seo/alternates'
+import { breadcrumbSchema, faqSchema } from '@/lib/seo/jsonld'
+import { JsonLd } from '@/components/seo/JsonLd'
 import type { Locale } from '@/lib/i18n/routing'
 
 export async function generateMetadata({
@@ -48,6 +50,13 @@ export default async function AboutPage({
 
   return (
     <>
+      <JsonLd data={faqSchema(faqs)} />
+      <JsonLd
+        data={breadcrumbSchema(locale, [
+          { name: 'Home', path: '' },
+          { name: tNav('about'), path: '/about' },
+        ])}
+      />
       <PageHeader
         title={t('pageTitle')}
         subtitle={t('pageSubtitle')}
