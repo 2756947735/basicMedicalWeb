@@ -22,7 +22,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: 'products' })
   return {
     title: t('basicGlovePageTitle'),
-    description: t('basicGlovePageSubtitle'),
+    description: t('basicGloveSeoDescription'),
     alternates: buildAlternates(locale as Locale, '/products/basic-glove'),
   }
 }

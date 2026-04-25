@@ -24,6 +24,8 @@
     "language": "Language"
   },
   "home": {
+    "seoTitle": "BASIC Medical — Disposable Nitrile Gloves Manufacturer",
+    "seoDescription": "Disposable nitrile glove manufacturer with ASTM-certified facilities in Vietnam and Indonesia. Medical, exam, sterile, and OEM gloves served worldwide.",
     "hero": {
       "slide1Eyebrow": "Stable Supply · Consistent Quality · Reliable Partnership",
       "slide1Headline": "Your Trusted Disposable Gloves Manufacturer for Global Markets",
@@ -65,6 +67,7 @@
   "about": {
     "pageTitle": "About BASIC Medical",
     "pageSubtitle": "Excellence in medical manufacturing, serving healthcare providers globally with innovative solutions and an unwavering commitment to quality.",
+    "seoDescription": "Learn about BASIC Medical's mission, leadership, and heritage in healthcare manufacturing. ASTM-certified facilities in Vietnam (120,000 m²) and Indonesia (1M m²).",
     "ourStory": "Story",
     "ourStoryPrefix": "Our",
     "ourStoryBody1": "BASIC is an international enterprise specialising in disposable protective products. We are dedicated to delivering high-quality medical and non-medical gloves to customers worldwide, serving a wide range of sectors including healthcare, industrial manufacturing, food processing, and daily personal protection.",
@@ -81,6 +84,7 @@
   "contact": {
     "pageTitle": "Contact Us",
     "pageSubtitle": "Get in touch with our global team for inquiries, support, or partnership opportunities. We're here to help you succeed.",
+    "seoDescription": "Contact BASIC Medical for disposable glove quotes, OEM inquiries, and partnership opportunities. Live chat or 24-hour email response from sales experts.",
     "locationTitle": "Global manufacturing footprint",
     "locationEyebrow": "Our Locations",
     "form": {
@@ -104,6 +108,8 @@
   "products": {
     "pageTitle": "Products",
     "pageSubtitle": "Comprehensive range of medical and non-medical disposable gloves manufactured to international standards.",
+    "seoDescription": "Browse BASIC Medical's full range of medical, exam, sterile, biodegradable, and OEM disposable nitrile gloves. ASTM, EN, and FDA certifications across all SKUs.",
+    "basicGloveSeoDescription": "8 medical-grade nitrile glove SKUs — standard, ultra-thin, chemo-grade, sterile, biodegradable, accelerator-free. ASTM, EN, FDA certified. Request quote in 24 hours.",
     "basicGlovePageTitle": "Basic Glove Products",
     "basicGlovePageSubtitle": "High-quality standard glove products manufactured with advanced technology and strict quality control for reliable medical use.",
     "medicalNitrile": "Medical Nitrile Gloves",
@@ -117,6 +123,7 @@
   "news": {
     "pageTitle": "News & Updates",
     "pageSubtitle": "Stay informed about the latest developments, innovations, and achievements at BASIC Medical",
+    "seoDescription": "Industry insights on disposable nitrile glove manufacturing, sustainability, certification standards, and medical-supply trends from BASIC Medical's experts.",
     "backToAll": "← Back to all news",
     "relatedTitle": "More from BASIC Medical"
   },

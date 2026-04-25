@@ -24,6 +24,8 @@
     "language": "语言"
   },
   "home": {
+    "seoTitle": "BASIC Medical — 一次性丁腈手套制造商",
+    "seoDescription": "一次性丁腈手套制造商，越南、印尼工厂通过 ASTM 认证。提供医用、检查、无菌及 OEM 手套，服务全球医疗机构。",
     "hero": {
       "slide1Eyebrow": "稳定供应 · 品质如一 · 可靠合作",
       "slide1Headline": "您值得信赖的全球一次性手套制造商",
@@ -65,6 +67,7 @@
   "about": {
     "pageTitle": "关于 BASIC Medical",
     "pageSubtitle": "卓越的医用制造能力，以创新方案与对品质的坚定追求，服务全球医疗客户。",
+    "seoDescription": "了解 BASIC Medical 的品牌使命、管理团队及医疗制造经验。越南工厂 12 万平方米、印尼工厂 100 万平方米，通过 ASTM 等多项认证。",
     "ourStory": "故事",
     "ourStoryPrefix": "我们的",
     "ourStoryBody1": "BASIC 是一家专注于一次性防护用品的国际化企业。我们致力于为全球客户提供高品质的医用与非医用手套，服务领域覆盖医疗、工业制造、食品加工和日常个人防护等多个行业。",
@@ -81,6 +84,7 @@
   "contact": {
     "pageTitle": "联系我们",
     "pageSubtitle": "就咨询、支持或合作机会与我们的全球团队联系。我们期待与您同行。",
+    "seoDescription": "联系 BASIC Medical 获取一次性手套报价、OEM 合作或经销商支持。在线聊天或 24 小时内邮件回复，专业团队为您服务。",
     "locationTitle": "全球制造布局",
     "locationEyebrow": "我们的基地",
     "form": {
@@ -104,6 +108,8 @@
   "products": {
     "pageTitle": "产品",
     "pageSubtitle": "符合国际标准的医用与非医用一次性手套全系列产品。",
+    "seoDescription": "浏览 BASIC Medical 完整产品线：医用、检查、无菌、可降解及 OEM 一次性手套。全部 SKU 通过 ASTM、EN、FDA 认证。",
+    "basicGloveSeoDescription": "8 款医用级丁腈手套：标准、超薄、化疗级、无菌、可生物降解、无促进剂等。ASTM、EN、FDA 认证齐全，立即获取报价。",
     "basicGlovePageTitle": "Basic 手套系列",
     "basicGlovePageSubtitle": "采用先进工艺与严格品控打造的高品质标准手套产品,满足可靠的医用需求。",
     "medicalNitrile": "医用丁腈手套",
@@ -117,6 +123,7 @@
   "news": {
     "pageTitle": "新闻动态",
     "pageSubtitle": "了解 BASIC Medical 的最新进展、创新成果与行业成就",
+    "seoDescription": "BASIC Medical 团队分享一次性丁腈手套制造、可持续发展、认证标准和医疗供应链趋势的专业洞察。",
     "backToAll": "← 返回全部新闻",
     "relatedTitle": "更多来自 BASIC Medical"
   },

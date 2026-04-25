@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { setRequestLocale } from 'next-intl/server'
+import { setRequestLocale, getTranslations } from 'next-intl/server'
 import HeroCarousel from '@/components/home/HeroCarousel'
 import AboutSection from '@/components/home/AboutSection'
 import FactoriesSection from '@/components/home/FactoriesSection'
@@ -16,7 +16,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  return { alternates: buildAlternates(locale as Locale, '') }
+  const t = await getTranslations({ locale, namespace: 'home' })
+  return {
+    title: t('seoTitle'),
+    description: t('seoDescription'),
+    alternates: buildAlternates(locale as Locale, ''),
+  }
 }
 
 export default async function HomePage({
