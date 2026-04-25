@@ -1,0 +1,175 @@
+{
+  "nav": {
+    "about": "Về Chúng Tôi",
+    "products": "Sản Phẩm",
+    "news": "Tin Tức",
+    "contact": "Liên Hệ"
+  },
+  "common": {
+    "learnMore": "Tìm hiểu thêm",
+    "readMore": "Đọc thêm",
+    "viewProducts": "Xem sản phẩm",
+    "viewGloveProducts": "Xem găng tay",
+    "viewAllNews": "Xem tất cả",
+    "requestQuote": "Yêu cầu báo giá",
+    "contact": "Liên hệ",
+    "getInTouch": "Liên hệ với chúng tôi",
+    "submit": "Gửi",
+    "submitting": "Đang gửi...",
+    "sendMessage": "Gửi tin nhắn",
+    "keyFeatures": "Tính năng chính",
+    "certifications": "Chứng nhận",
+    "departments": "Bộ phận",
+    "followUs": "Theo dõi:",
+    "language": "Ngôn ngữ"
+  },
+  "home": {
+    "seoTitle": "BASIC Medical — Nhà sản xuất găng tay nitrile dùng một lần",
+    "seoDescription": "Nhà sản xuất găng tay nitrile dùng một lần với nhà máy đạt chuẩn ASTM tại Việt Nam và Indonesia. Cung cấp găng tay y tế, khám, vô trùng và OEM trên toàn cầu.",
+    "hero": {
+      "slide1Eyebrow": "Nguồn cung ổn định · Chất lượng đồng nhất · Hợp tác đáng tin cậy",
+      "slide1Headline": "Đối tác sản xuất găng tay dùng một lần đáng tin cậy cho thị trường toàn cầu",
+      "slide1Subtitle": "Nhà máy hiện đại tại Việt Nam và Indonesia phục vụ các nhà cung cấp dịch vụ y tế trên toàn thế giới",
+      "slide2Eyebrow": "Chính xác · Chất lượng · An toàn",
+      "slide2Headline": "Sản xuất găng tay y tế tiên tiến",
+      "slide2Subtitle": "Dây chuyền sản xuất tự động hóa với kiểm soát chất lượng nghiêm ngặt, đảm bảo tiêu chuẩn cao nhất"
+    },
+    "about": {
+      "title": "Về BASIC Medical",
+      "body": "Với công nghệ sản xuất tiên tiến, hệ thống quản lý chất lượng nghiêm ngặt và cam kết mạnh mẽ về phát triển bền vững, <brand>BASIC Medical</brand> không chỉ đảm bảo các sản phẩm bảo hộ an toàn và đáng tin cậy mà còn đóng vai trò tích cực trong việc thúc đẩy <brand>sự phát triển chất lượng cao</brand> của ngành thiết bị bảo hộ toàn cầu.",
+      "globalPresence": "Hiện diện toàn cầu",
+      "globalPresenceBody": "Cơ sở sản xuất tại Indonesia và Việt Nam, với mạng lưới phân phối toàn cầu",
+      "rdInvestment": "Đầu tư R&D",
+      "rdInvestmentBody": "Cam kết liên tục thúc đẩy đổi mới, chất lượng và phát triển bền vững",
+      "qualityCertified": "Chứng nhận chất lượng",
+      "qualityCertifiedBody": "Sở hữu nhiều chứng nhận chất lượng theo tiêu chuẩn quốc tế"
+    },
+    "products": {
+      "title": "Sản phẩm & Dịch vụ",
+      "subtitle": "Đa dạng sản phẩm y tế được thiết kế đáp ứng tiêu chuẩn cao nhất về an toàn và chất lượng",
+      "medicalTitle": "Găng tay y tế dùng một lần",
+      "medicalDesc": "Găng tay y tế chất lượng cao, bảo vệ y bác sĩ và bệnh nhân với khả năng cách ly đáng tin cậy, vệ sinh và thoải mái.",
+      "medicalFeatures": ["Tiêu chuẩn y tế", "Bảo vệ rào cản", "Không bột", "Thân thiện với da nhạy cảm"],
+      "nonMedicalTitle": "Găng tay phi y tế",
+      "nonMedicalDesc": "Găng tay phi y tế bền bỉ, dành cho bảo vệ hàng ngày trong xử lý thực phẩm, vệ sinh và làm đẹp.",
+      "nonMedicalFeatures": ["Thoải mái và nhẹ", "Chống mài mòn và đâm thủng", "Đa dạng kích cỡ và màu sắc", "Không bột và thân thiện với da"]
+    },
+    "news": {
+      "title": "Tin tức & Cập nhật mới nhất",
+      "subtitle": "Cập nhật những phát triển mới nhất và hiểu biết ngành"
+    },
+    "contactCta": {
+      "title": "Liên hệ với chúng tôi",
+      "subtitle": "Nhà sản xuất hàng đầu về sản phẩm y tế chất lượng cao với cơ sở hiện đại tại Việt Nam và Indonesia, phục vụ các nhà cung cấp dịch vụ y tế trên toàn thế giới.",
+      "formTitle": "Chúng tôi rất mong nhận được tin từ bạn"
+    }
+  },
+  "about": {
+    "pageTitle": "Về BASIC Medical",
+    "pageSubtitle": "Xuất sắc trong sản xuất y tế, phục vụ các nhà cung cấp dịch vụ y tế toàn cầu với giải pháp đổi mới và cam kết kiên định về chất lượng.",
+    "seoDescription": "Tìm hiểu về sứ mệnh, ban lãnh đạo và di sản của BASIC Medical trong sản xuất y tế. Nhà máy đạt chuẩn ASTM tại Việt Nam (120.000 m²) và Indonesia (1 triệu m²).",
+    "ourStory": "Câu chuyện",
+    "ourStoryPrefix": "Của chúng tôi",
+    "ourStoryBody1": "BASIC là doanh nghiệp quốc tế chuyên về các sản phẩm bảo hộ dùng một lần. Chúng tôi cam kết cung cấp găng tay y tế và phi y tế chất lượng cao cho khách hàng trên toàn thế giới, phục vụ nhiều ngành bao gồm y tế, sản xuất công nghiệp, chế biến thực phẩm và bảo vệ cá nhân hàng ngày.",
+    "ourStoryBody2": "Với công nghệ sản xuất tiên tiến, hệ thống quản lý chất lượng nghiêm ngặt và cam kết mạnh mẽ về phát triển bền vững, BASIC đảm bảo mọi sản phẩm chúng tôi cung cấp đều an toàn, đáng tin cậy và được sản xuất có trách nhiệm.",
+    "ourStoryQuote": "Tại BASIC, chúng tôi bảo vệ những gì quan trọng — đôi tay của bạn, sức khỏe của bạn và niềm tin của bạn.",
+    "ourLeadership": "Ban lãnh đạo",
+    "education": "Học vấn",
+    "ourValues": "Giá trị",
+    "valuesSubtitle": "Những nguyên tắc hướng dẫn mọi việc chúng tôi làm và định hình văn hóa công ty",
+    "faqTitle1": "Câu hỏi",
+    "faqTitle2": "Thường gặp",
+    "faqSubtitle": "Tìm câu trả lời cho những câu hỏi phổ biến về sản phẩm và dịch vụ của chúng tôi"
+  },
+  "contact": {
+    "pageTitle": "Liên hệ với chúng tôi",
+    "pageSubtitle": "Liên hệ với đội ngũ toàn cầu của chúng tôi để được hỗ trợ, tư vấn hoặc cơ hội hợp tác. Chúng tôi sẵn sàng giúp bạn thành công.",
+    "seoDescription": "Liên hệ BASIC Medical để nhận báo giá găng tay dùng một lần, tư vấn OEM và cơ hội hợp tác. Trò chuyện trực tuyến hoặc phản hồi email trong vòng 24 giờ từ chuyên gia bán hàng.",
+    "locationTitle": "Mạng lưới sản xuất toàn cầu",
+    "locationEyebrow": "Vị trí của chúng tôi",
+    "form": {
+      "name": "Họ và tên",
+      "company": "Tên công ty",
+      "email": "Email",
+      "country": "Quốc gia/Khu vực",
+      "product": "Sản phẩm quan tâm",
+      "phone": "Số WhatsApp",
+      "requirements": "Yêu cầu cụ thể",
+      "selectProduct": "Chọn sản phẩm",
+      "success": "Cảm ơn — chúng tôi đã nhận được tin nhắn của bạn và sẽ liên hệ sớm.",
+      "error": "Đã có lỗi xảy ra. Vui lòng thử lại hoặc gửi email trực tiếp đến info@basicmedical.com.",
+      "nameRequired": "Vui lòng nhập họ tên",
+      "companyRequired": "Vui lòng nhập tên công ty",
+      "emailRequired": "Vui lòng nhập email",
+      "emailInvalid": "Email không hợp lệ",
+      "phoneRequired": "Vui lòng nhập số WhatsApp"
+    }
+  },
+  "products": {
+    "pageTitle": "Sản phẩm",
+    "pageSubtitle": "Đa dạng sản phẩm găng tay y tế và phi y tế dùng một lần được sản xuất theo tiêu chuẩn quốc tế.",
+    "seoDescription": "Khám phá toàn bộ dòng sản phẩm găng tay nitrile dùng một lần của BASIC Medical: y tế, khám, vô trùng, phân hủy sinh học và OEM. Đạt chứng nhận ASTM, EN và FDA cho mọi SKU.",
+    "basicGloveSeoDescription": "8 mã SKU găng tay nitrile y tế: tiêu chuẩn, siêu mỏng, cấp hóa trị, vô trùng, phân hủy sinh học, không xúc tác. Chứng nhận ASTM, EN, FDA. Báo giá trong 24 giờ.",
+    "basicGlovePageTitle": "Sản phẩm găng tay Basic",
+    "basicGlovePageSubtitle": "Sản phẩm găng tay tiêu chuẩn chất lượng cao được sản xuất với công nghệ tiên tiến và kiểm soát chất lượng nghiêm ngặt cho sử dụng y tế đáng tin cậy.",
+    "medicalNitrile": "Găng tay nitrile y tế",
+    "medicalNitrileDesc": "Sản xuất găng tay tùy chỉnh theo thương hiệu, thông số kỹ thuật và yêu cầu đóng gói của bạn",
+    "oemTitle": "Thương hiệu của bạn, sự xuất sắc trong sản xuất của chúng tôi",
+    "oemDesc": "Chúng tôi hợp tác với các nhà phân phối, nhà nhập khẩu và chủ sở hữu thương hiệu để cung cấp găng tay dùng một lần nhãn riêng với khối lượng cạnh tranh. Tùy chỉnh màu sắc, đóng gói, thương hiệu và thông số kỹ thuật.",
+    "oemCta": "Trao đổi yêu cầu OEM",
+    "complianceTitle": "Tiêu chuẩn sản xuất của chúng tôi",
+    "complianceEyebrow": "Chất lượng & Tuân thủ"
+  },
+  "news": {
+    "pageTitle": "Tin tức & Cập nhật",
+    "pageSubtitle": "Cập nhật những phát triển, đổi mới và thành tựu mới nhất tại BASIC Medical",
+    "seoDescription": "Hiểu biết ngành về sản xuất găng tay nitrile dùng một lần, phát triển bền vững, tiêu chuẩn chứng nhận và xu hướng cung ứng y tế từ chuyên gia BASIC Medical.",
+    "backToAll": "← Quay lại tất cả tin tức",
+    "relatedTitle": "Bài viết khác từ BASIC Medical"
+  },
+  "footer": {
+    "tagline": "Nhà sản xuất hàng đầu về sản phẩm y tế chất lượng cao.",
+    "col": {
+      "basic": "BASIC",
+      "about": "Về chúng tôi",
+      "products": "Sản phẩm",
+      "contact": "Liên hệ"
+    },
+    "link": {
+      "introduction": "Giới thiệu",
+      "productsServices": "Sản phẩm & Dịch vụ",
+      "news": "Tin tức",
+      "ourStory": "Câu chuyện",
+      "ourValues": "Giá trị",
+      "faq": "Câu hỏi thường gặp",
+      "basicGlove": "Găng tay Basic",
+      "oemServices": "Dịch vụ OEM",
+      "location": "Vị trí",
+      "contactUs": "Liên hệ"
+    },
+    "rights": "© 2025 BASIC Medical. Bảo lưu mọi quyền.",
+    "privacy": "Chính sách bảo mật"
+  },
+  "notFound": {
+    "eyebrow": "404 · Không tìm thấy trang",
+    "title": "Không tìm thấy trang",
+    "body": "Liên kết có thể đã hỏng hoặc trang đã được di chuyển. Hãy thử các tùy chọn sau:",
+    "home": "Về trang chủ",
+    "browseProducts": "Xem sản phẩm"
+  },
+  "leadPopup": {
+    "eyebrow": "Đừng bỏ lỡ",
+    "title": "Nhận báo giá miễn phí trong 24 giờ",
+    "body": "Cho chúng tôi biết sản phẩm bạn quan tâm, chúng tôi sẽ phản hồi với giá, MOQ và thời gian giao hàng.",
+    "email": "Email công việc",
+    "company": "Công ty",
+    "product": "Sản phẩm quan tâm",
+    "selectProduct": "— Chọn sản phẩm —",
+    "submit": "Nhận báo giá",
+    "submitting": "Đang gửi...",
+    "success": "Cảm ơn — đội ngũ của chúng tôi sẽ liên hệ trong 24 giờ.",
+    "error": "Đã có lỗi xảy ra. Vui lòng thử lại hoặc gửi email đến info@basicmedical.com.",
+    "dismiss": "Để sau",
+    "close": "Đóng"
+  }
+}

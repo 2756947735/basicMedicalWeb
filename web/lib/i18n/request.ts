@@ -3,11 +3,13 @@ import { hasLocale } from 'next-intl'
 import { routing } from './routing'
 import enMessages from '../../messages/en.json'
 import zhMessages from '../../messages/zh.json'
+import viMessages from '../../messages/vi.json'
 
 // Static import map avoids dynamic require() which Vercel Edge runtime rejects.
 const MESSAGES = {
   en: enMessages,
   zh: zhMessages,
+  vi: viMessages,
 } as const
 
 export default getRequestConfig(async ({ requestLocale }) => {

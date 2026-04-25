@@ -33,14 +33,22 @@ export default async function ProductsPage({
     getTranslations('footer.link'),
   ])
 
+  const PRODUCT_LINES_DESC: Record<string, string> = {
+    en: 'Our flagship line of medical-grade nitrile examination gloves, including SYNGUARD, biodegradable, accelerator-free, and sterile variants. 8+ SKUs.',
+    zh: '我们的旗舰医用丁腈检查手套系列，包含 SYNGUARD、可生物降解、无促进剂与灭菌多个版本。8+ SKU。',
+    vi: 'Dòng găng tay khám nitrile y tế hàng đầu của chúng tôi, bao gồm các phiên bản SYNGUARD, phân hủy sinh học, không xúc tác và vô trùng. 8+ SKU.',
+  }
+  const BROWSE_SKUS_LABEL: Record<string, string> = {
+    en: 'Browse SKUs →',
+    zh: '浏览 SKU →',
+    vi: 'Xem SKU →',
+  }
+
   const PRODUCT_LINES = [
     {
       href: '/products/basic-glove',
       title: tFooter('basicGlove'),
-      description:
-        locale === 'zh'
-          ? '我们的旗舰医用丁腈检查手套系列，包含 SYNGUARD、可生物降解、无促进剂与灭菌多个版本。8+ SKU。'
-          : 'Our flagship line of medical-grade nitrile examination gloves, including SYNGUARD, biodegradable, accelerator-free, and sterile variants. 8+ SKUs.',
+      description: PRODUCT_LINES_DESC[locale] ?? PRODUCT_LINES_DESC.en,
       image: '/images/products/medical-gloves-hero.webp',
     },
   ]
@@ -74,7 +82,7 @@ export default async function ProductsPage({
                   </h3>
                   <p className="text-base text-gray-600 leading-relaxed mb-6">{line.description}</p>
                   <span className="mt-auto inline-flex items-center text-sm font-semibold text-[color:var(--color-brand-primary)]">
-                    {locale === 'zh' ? '浏览 SKU →' : 'Browse SKUs →'}
+                    {BROWSE_SKUS_LABEL[locale] ?? 'Browse SKUs →'}
                   </span>
                 </div>
               </Link>

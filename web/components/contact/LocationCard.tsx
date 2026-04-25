@@ -11,12 +11,16 @@ export default async function LocationCard({ factory }: { factory: Factory }) {
         <h3 className="text-2xl font-bold text-black mb-1">BASIC {factory.country}</h3>
         <p className="text-sm text-gray-600">
           {factory.country === 'Vietnam'
-            ? locale === 'zh'
-              ? '核心医用手套制造基地'
-              : 'Primary manufacturing facility specializing in medical gloves'
-            : locale === 'zh'
-              ? '旗舰医用手套制造中心'
-              : 'Flagship medical glove manufacturing center'}
+            ? {
+                en: 'Primary manufacturing facility specializing in medical gloves',
+                zh: '核心医用手套制造基地',
+                vi: 'Cơ sở sản xuất chính chuyên về găng tay y tế',
+              }[locale] ?? 'Primary manufacturing facility specializing in medical gloves'
+            : {
+                en: 'Flagship medical glove manufacturing center',
+                zh: '旗舰医用手套制造中心',
+                vi: 'Trung tâm sản xuất găng tay y tế chủ lực',
+              }[locale] ?? 'Flagship medical glove manufacturing center'}
         </p>
       </header>
 
@@ -53,7 +57,8 @@ export default async function LocationCard({ factory }: { factory: Factory }) {
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
             </svg>
             <span>
-              {factory.sizeM2.toLocaleString()} m²{locale === 'zh' ? ' 生产基地' : ' facility'}
+              {factory.sizeM2.toLocaleString()} m²
+              {{ zh: ' 生产基地', vi: ' nhà máy', en: ' facility' }[locale] ?? ' facility'}
             </span>
           </div>
         )}

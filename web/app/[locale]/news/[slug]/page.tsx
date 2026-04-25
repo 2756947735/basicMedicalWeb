@@ -37,9 +37,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   }
 }
 
+const DATE_LOCALE: Record<string, string> = {
+  zh: 'zh-CN',
+  vi: 'vi-VN',
+  en: 'en-US',
+}
+
 function formatDate(iso: string, locale: string) {
   const d = new Date(iso)
-  return d.toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US', {
+  return d.toLocaleDateString(DATE_LOCALE[locale] ?? 'en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -59,7 +65,12 @@ export default async function ArticleDetailPage({ params }: { params: Params }) 
     getTranslations('nav'),
   ])
   const related = allArticles.filter((a) => a.slug !== slug).slice(0, 2)
-  const newsLabel = locale === 'zh' ? '新闻' : 'News'
+  const NEWS_LABEL: Record<string, string> = {
+    en: 'News',
+    zh: '新闻',
+    vi: 'Tin tức',
+  }
+  const newsLabel = NEWS_LABEL[locale] ?? 'News'
 
   return (
     <>

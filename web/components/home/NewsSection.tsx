@@ -4,9 +4,20 @@ import { Link } from '@/lib/i18n/navigation'
 import type { Article } from '@/lib/content/types'
 import { imgSrc, imgAlt } from '@/lib/content/image'
 
+const DATE_LOCALE: Record<string, string> = {
+  zh: 'zh-CN',
+  vi: 'vi-VN',
+  en: 'en-US',
+}
+const NEWS_LABEL: Record<string, string> = {
+  en: 'News',
+  zh: '新闻',
+  vi: 'Tin tức',
+}
+
 function formatDate(iso: string, locale: string) {
   const d = new Date(iso)
-  return d.toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US')
+  return d.toLocaleDateString(DATE_LOCALE[locale] ?? 'en-US')
 }
 
 export default async function NewsSection({ articles }: { articles: Article[] }) {
@@ -54,7 +65,7 @@ export default async function NewsSection({ articles }: { articles: Article[] })
               <div className="p-6">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-medium text-[color:var(--color-brand-primary)]">
-                    {locale === 'zh' ? '新闻' : 'News'}
+                    {NEWS_LABEL[locale] ?? 'News'}
                   </span>
                   <span className="inline-flex items-center text-xs text-gray-500">
                     <svg className="w-3.5 h-3.5 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

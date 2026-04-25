@@ -3,7 +3,10 @@
 
 import type { Locale } from '@/lib/i18n/routing'
 
-export type Localized<T> = Record<Locale, T>
+// English is the canonical fallback (loader's `pick()` falls back to .en when
+// a locale is missing). Other locales are optional so editors can backfill
+// translations into Sanity / data.ts without TypeScript errors.
+export type Localized<T> = { en: T } & Partial<Record<Exclude<Locale, 'en'>, T>>
 
 export interface ImageRef {
   src: string

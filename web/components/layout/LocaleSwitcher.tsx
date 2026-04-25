@@ -9,6 +9,7 @@ import { track } from '@/lib/analytics/track'
 const LABEL: Record<string, string> = {
   en: 'EN',
   zh: '中文',
+  vi: 'Tiếng Việt',
 }
 
 export default function LocaleSwitcher({ currentLocale }: { currentLocale: string }) {

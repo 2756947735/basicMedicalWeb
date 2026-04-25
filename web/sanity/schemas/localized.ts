@@ -3,7 +3,12 @@ import { defineType, defineField } from 'sanity'
 /**
  * Shared locale object types.
  * Every text field that editors translate uses one of these.
- * To add a new language, add one field here — ALL content fields pick it up.
+ *
+ * To add a new language: add a defineField for it on each type below
+ * AND add it to lib/i18n/routing.ts. The loader's `pick()` helper
+ * automatically falls back to English if a translation is missing,
+ * so existing content stays working while editors backfill the new
+ * language in Sanity Studio.
  */
 
 export const localizedString = defineType({
@@ -13,10 +18,14 @@ export const localizedString = defineType({
   fields: [
     defineField({ name: 'en', title: 'English', type: 'string' }),
     defineField({ name: 'zh', title: '中文', type: 'string' }),
+    defineField({ name: 'vi', title: 'Tiếng Việt', type: 'string' }),
   ],
   preview: {
-    select: { en: 'en', zh: 'zh' },
-    prepare: ({ en, zh }) => ({ title: en || zh || '(empty)', subtitle: zh && en ? zh : undefined }),
+    select: { en: 'en', zh: 'zh', vi: 'vi' },
+    prepare: ({ en, zh, vi }) => ({
+      title: en || zh || vi || '(empty)',
+      subtitle: [zh, vi].filter(Boolean).join(' · ') || undefined,
+    }),
   },
 })
 
@@ -27,10 +36,11 @@ export const localizedText = defineType({
   fields: [
     defineField({ name: 'en', title: 'English', type: 'text', rows: 4 }),
     defineField({ name: 'zh', title: '中文', type: 'text', rows: 4 }),
+    defineField({ name: 'vi', title: 'Tiếng Việt', type: 'text', rows: 4 }),
   ],
   preview: {
-    select: { en: 'en', zh: 'zh' },
-    prepare: ({ en, zh }) => ({ title: (en || zh || '(empty)').slice(0, 80) }),
+    select: { en: 'en', zh: 'zh', vi: 'vi' },
+    prepare: ({ en, zh, vi }) => ({ title: (en || zh || vi || '(empty)').slice(0, 80) }),
   },
 })
 
@@ -53,6 +63,13 @@ export const localizedStringArray = defineType({
       of: [{ type: 'string' }],
       options: { layout: 'tags' },
     }),
+    defineField({
+      name: 'vi',
+      title: 'Tiếng Việt',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: { layout: 'tags' },
+    }),
   ],
 })
 
@@ -70,6 +87,12 @@ export const localizedBlocks = defineType({
     defineField({
       name: 'zh',
       title: '中文',
+      type: 'array',
+      of: [{ type: 'block' }, { type: 'image' }],
+    }),
+    defineField({
+      name: 'vi',
+      title: 'Tiếng Việt',
       type: 'array',
       of: [{ type: 'block' }, { type: 'image' }],
     }),

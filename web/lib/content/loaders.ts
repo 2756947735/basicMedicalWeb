@@ -180,16 +180,26 @@ function mapCompanyEntity(s: any, locale: Locale): CompanyEntity {
 // Local-only resolvers
 // ============================================================
 
+// Local Localized<T> may not have every locale filled (editors backfill
+// translations gradually). Falls back to English, which is required.
+function localized<T>(field: { en: T } & Partial<Record<string, T>>, locale: Locale): T {
+  return (field[locale] ?? field.en) as T
+}
+
 function resolveValue(v: ValueData, locale: Locale): Value {
-  return { title: v.title[locale], description: v.description[locale], icon: v.icon }
+  return {
+    title: localized(v.title, locale),
+    description: localized(v.description, locale),
+    icon: v.icon,
+  }
 }
 
 function resolveBusinessAdvantage(a: BusinessAdvantageData, locale: Locale): BusinessAdvantage {
   return {
     step: a.step,
-    label: a.label[locale],
-    heading: a.heading[locale],
-    body: a.body[locale],
+    label: localized(a.label, locale),
+    heading: localized(a.heading, locale),
+    body: localized(a.body, locale),
     image: a.image,
   }
 }

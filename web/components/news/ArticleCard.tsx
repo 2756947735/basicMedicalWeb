@@ -3,9 +3,20 @@ import { Link } from '@/lib/i18n/navigation'
 import type { Article } from '@/lib/content/types'
 import { imgSrc, imgAlt } from '@/lib/content/image'
 
+const DATE_LOCALE: Record<string, string> = {
+  zh: 'zh-CN',
+  vi: 'vi-VN',
+  en: 'en-US',
+}
+const NEWS_LABEL: Record<string, string> = {
+  en: 'News',
+  zh: '新闻',
+  vi: 'Tin tức',
+}
+
 function formatDate(iso: string, locale: string) {
   const d = new Date(iso)
-  return d.toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US')
+  return d.toLocaleDateString(DATE_LOCALE[locale] ?? 'en-US')
 }
 
 export default async function ArticleCard({
@@ -17,7 +28,7 @@ export default async function ArticleCard({
 }) {
   const locale = await getLocale()
   const t = await getTranslations('common')
-  const newsLabel = locale === 'zh' ? '新闻' : 'News'
+  const newsLabel = NEWS_LABEL[locale] ?? 'News'
   if (layout === 'wide') {
     return (
       <Link

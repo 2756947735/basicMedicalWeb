@@ -74,7 +74,7 @@ export default async function BasicGlovePage({
             <h2 className="text-3xl font-bold text-black mb-3">{t('medicalNitrileDesc')}</h2>
             <p className="text-gray-600">
               {products.length}
-              {locale === 'zh' ? ' 款 SKU' : ' SKUs'}
+              {{ zh: ' 款 SKU', vi: ' SKU', en: ' SKUs' }[locale] ?? ' SKUs'}
             </p>
           </div>
 

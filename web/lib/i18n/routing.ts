@@ -1,9 +1,9 @@
 import { defineRouting } from 'next-intl/routing'
 
 export const routing = defineRouting({
-  locales: ['en', 'zh'],
+  locales: ['en', 'zh', 'vi'],
   defaultLocale: 'en',
-  // Prefix-based routing: /en/... and /zh/...
+  // Prefix-based routing: /en/... , /zh/... , /vi/...
   // "as-needed" would hide /en but complicates hreflang, so we always prefix.
   localePrefix: 'always',
 })
