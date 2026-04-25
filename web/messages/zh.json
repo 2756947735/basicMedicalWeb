@@ -149,5 +149,20 @@
     "body": "链接可能已失效或页面已迁移。请从以下入口继续:",
     "home": "返回首页",
     "browseProducts": "浏览产品"
+  },
+  "leadPopup": {
+    "eyebrow": "了解更多",
+    "title": "24 小时内获取免费报价",
+    "body": "留下您的需求方向，我们会回复价格、起订量和交期。",
+    "email": "工作邮箱",
+    "company": "公司名称",
+    "product": "意向产品",
+    "selectProduct": "— 选择产品 —",
+    "submit": "获取报价",
+    "submitting": "提交中…",
+    "success": "感谢提交 —— 我们将在 24 小时内联系您。",
+    "error": "提交失败,请稍后再试或发邮件至 info@basicmedical.com。",
+    "dismiss": "暂不需要",
+    "close": "关闭"
   }
 }

@@ -13,6 +13,9 @@ type FormValues = {
   product?: string
   phone: string
   requirements?: string
+  // Honeypot — see render block below. Real users never see this field, so any
+  // truthy value almost certainly means a bot auto-filled every <input>.
+  website?: string
 }
 
 const PRODUCT_OPTIONS = [
@@ -41,6 +44,18 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle')
 
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
+    // Honeypot trip: bot filled the hidden "website" field. Pretend success so
+    // the bot doesn't probe for an alternate path, but never POST to HubSpot.
+    if (data.website && data.website.trim() !== '') {
+      track('contact_form_submit_blocked', {
+        location: formLocation,
+        reason: 'honeypot',
+      })
+      setStatus('success')
+      reset()
+      return
+    }
+
     const portalId =
       process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID || '245996233'
     const formId =
@@ -203,6 +218,33 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
         <div>
           <label className="block text-sm font-semibold text-gray-800 mb-1.5">{t('requirements')}</label>
           <textarea rows={3} {...register('requirements')} className={fieldCls} />
+        </div>
+
+        {/* Honeypot — visually hidden + aria-hidden + tab-skipped + auto-fill
+          * disabled. Real users will never reach or fill this; bots that
+          * hose every <input> on a form will trip it and be silently dropped
+          * in onSubmit above. Kept inside the form (not display:none) so
+          * spam scripts that ignore display:none still see it. */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: '-10000px',
+            top: 'auto',
+            width: '1px',
+            height: '1px',
+            overflow: 'hidden',
+          }}
+        >
+          <label>
+            Website (leave blank)
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              {...register('website')}
+            />
+          </label>
         </div>
       </div>
 

@@ -149,5 +149,20 @@
     "body": "The link may be broken or the page may have moved. Try one of these instead:",
     "home": "Go to Homepage",
     "browseProducts": "Browse Products"
+  },
+  "leadPopup": {
+    "eyebrow": "Stay in the loop",
+    "title": "Get a free quote in 24 hours",
+    "body": "Tell us your product interest and we'll reply with pricing, MOQ, and lead-time details.",
+    "email": "Work email",
+    "company": "Company",
+    "product": "Product of interest",
+    "selectProduct": "— Select a product —",
+    "submit": "Get my quote",
+    "submitting": "Sending…",
+    "success": "Thanks — our team will reach out within 24 hours.",
+    "error": "Something went wrong. Please try again or email info@basicmedical.com.",
+    "dismiss": "No thanks",
+    "close": "Close"
   }
 }
