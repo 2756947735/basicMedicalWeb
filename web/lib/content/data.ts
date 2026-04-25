@@ -83,34 +83,38 @@ export const LEADERSHIP_DATA: LeadershipData[] = [
 
 export const COMPANY_VALUES_DATA: ValueData[] = [
   {
-    title: { en: 'Quality Excellence', zh: '卓越品质' },
+    title: { en: 'Quality Excellence', zh: '卓越品质', vi: 'Chất lượng vượt trội' },
     description: {
       en: 'Uncompromising commitment to the highest quality standards in every product we manufacture.',
       zh: '对每一件产品都坚守最高质量标准，绝不妥协。',
+      vi: 'Cam kết không thỏa hiệp với tiêu chuẩn chất lượng cao nhất cho mọi sản phẩm chúng tôi sản xuất.',
     },
     icon: 'quality',
   },
   {
-    title: { en: 'Global Reach', zh: '全球辐射' },
+    title: { en: 'Global Reach', zh: '全球辐射', vi: 'Phạm vi toàn cầu' },
     description: {
       en: 'Serving healthcare providers worldwide with reliable supply chain and distribution network.',
       zh: '凭借可靠的供应链和分销网络，服务全球医疗机构。',
+      vi: 'Phục vụ các nhà cung cấp dịch vụ y tế trên toàn thế giới với chuỗi cung ứng và mạng lưới phân phối đáng tin cậy.',
     },
     icon: 'globe',
   },
   {
-    title: { en: 'People First', zh: '以人为本' },
+    title: { en: 'People First', zh: '以人为本', vi: 'Con người là ưu tiên' },
     description: {
       en: 'Investing in our employees and communities to create sustainable value for all stakeholders.',
       zh: '投资于员工与社区，为所有利益相关方创造可持续价值。',
+      vi: 'Đầu tư vào nhân viên và cộng đồng để tạo giá trị bền vững cho mọi bên liên quan.',
     },
     icon: 'people',
   },
   {
-    title: { en: 'Innovation', zh: '创新驱动' },
+    title: { en: 'Innovation', zh: '创新驱动', vi: 'Đổi mới sáng tạo' },
     description: {
       en: 'Continuous improvement and innovation in manufacturing processes and product development.',
       zh: '在制造工艺与产品开发上持续改进与创新。',
+      vi: 'Liên tục cải tiến và đổi mới trong quy trình sản xuất và phát triển sản phẩm.',
     },
     icon: 'innovation',
   },
@@ -119,31 +123,34 @@ export const COMPANY_VALUES_DATA: ValueData[] = [
 export const BUSINESS_ADVANTAGES_DATA: BusinessAdvantageData[] = [
   {
     step: 1,
-    label: { en: 'Manufacture', zh: '制造' },
-    heading: { en: 'Automated production', zh: '自动化生产' },
+    label: { en: 'Manufacture', zh: '制造', vi: 'Sản xuất' },
+    heading: { en: 'Automated production', zh: '自动化生产', vi: 'Sản xuất tự động hóa' },
     body: {
       en: 'Our production lines are fully automated, with every process precisely controlled by a real-time monitoring system. Automation not only improves efficiency and production capacity, but also significantly reduces contamination risks, and enables full process traceability.',
       zh: '我们的生产线实现全自动化，每道工序由实时监控系统精准控制。自动化不仅提升效率和产能，还大幅降低污染风险，实现全流程可追溯。',
+      vi: 'Dây chuyền sản xuất của chúng tôi hoàn toàn tự động hóa, mỗi công đoạn được kiểm soát chính xác bởi hệ thống giám sát thời gian thực. Tự động hóa không chỉ nâng cao hiệu quả và năng lực sản xuất mà còn giảm đáng kể nguy cơ nhiễm bẩn, đồng thời cho phép truy xuất nguồn gốc toàn quy trình.',
     },
     image: { src: '/images/about/e-manufacture.webp', alt: 'Automated production' },
   },
   {
     step: 2,
-    label: { en: 'Logistics', zh: '物流' },
-    heading: { en: 'Wisdom logistics', zh: '智慧物流' },
+    label: { en: 'Logistics', zh: '物流', vi: 'Logistics' },
+    heading: { en: 'Wisdom logistics', zh: '智慧物流', vi: 'Logistics thông minh' },
     body: {
       en: 'Our logistics operations are equipped with automated inventory management. From order placement to final delivery, every step is optimized to minimize lead times and maximize customer satisfaction. We guarantee timely and safe delivery of gloves.',
       zh: '我们的物流体系配备自动化库存管理系统。从下单到最终交付，每个环节都经过优化，以缩短交付周期、提升客户满意度。我们承诺手套的及时与安全送达。',
+      vi: 'Hoạt động logistics của chúng tôi được trang bị hệ thống quản lý kho tự động hóa. Từ khi đặt hàng đến giao hàng cuối cùng, mỗi bước đều được tối ưu hóa để rút ngắn thời gian giao hàng và tối đa hóa sự hài lòng của khách hàng. Chúng tôi đảm bảo giao găng tay đúng thời hạn và an toàn.',
     },
     image: { src: '/images/about/e-logistics.webp', alt: 'Wisdom logistics' },
   },
   {
     step: 3,
-    label: { en: 'R&D', zh: '研发' },
-    heading: { en: 'Emphasis on R&D', zh: '重视研发投入' },
+    label: { en: 'R&D', zh: '研发', vi: 'R&D' },
+    heading: { en: 'Emphasis on R&D', zh: '重视研发投入', vi: 'Chú trọng R&D' },
     body: {
       en: 'At BASIC, we prioritize investment in research and development. Our R&D team continuously strives for breakthroughs in new material formulations, enhanced protective performance, and the development of environmentally friendly and biodegradable materials, ensuring our products consistently meet and exceed international standards.',
       zh: 'BASIC 高度重视研发投入。研发团队持续在新材料配方、强化防护性能以及环保和可生物降解材料开发方面寻求突破，确保产品始终达到甚至超越国际标准。',
+      vi: 'Tại BASIC, chúng tôi ưu tiên đầu tư vào nghiên cứu và phát triển. Đội ngũ R&D liên tục theo đuổi những đột phá trong công thức vật liệu mới, nâng cao hiệu suất bảo vệ và phát triển vật liệu thân thiện với môi trường và phân hủy sinh học, đảm bảo sản phẩm của chúng tôi luôn đáp ứng và vượt qua các tiêu chuẩn quốc tế.',
     },
     image: { src: '/images/about/e-rd.webp', alt: 'Emphasis on R&D' },
   },
