@@ -36,6 +36,12 @@ field has EN + 中文 subfields.
 
 See [doc/deployment-runbook.md](doc/deployment-runbook.md).
 
+## Migration / Handoff
+
+Switching computers, onboarding a new dev, or transferring ownership to the
+company? See [doc/migration.md](doc/migration.md) — has a full account/ID
+inventory and step-by-step transfer instructions for every cloud service.
+
 ## License
 
 Proprietary — © BASIC Medical
