@@ -51,7 +51,7 @@ export default async function ContactPage({
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-black">{t('locationTitle')}</h2>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="space-y-8">
             {factories.map((f) => (
               <LocationCard key={f.slug} factory={f} />
             ))}
