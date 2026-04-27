@@ -79,6 +79,28 @@ export default async function LocationCard({ factory }: { factory: Factory }) {
           ))}
         </div>
       </div>
+
+      {/* Google Maps embed — uses the legacy maps.google.com query API
+        * (no API key required). Loaded lazily so it doesn't block first
+        * paint and doesn't fire until the card scrolls into view. */}
+      {factory.address && (
+        <div className="mt-6 pt-6 border-t border-gray-200">
+          <p className="text-xs uppercase tracking-wider font-bold text-gray-500 mb-3">
+            Map
+          </p>
+          <div className="aspect-[16/9] rounded-md overflow-hidden border border-gray-200">
+            <iframe
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(factory.address)}&output=embed`}
+              width="100%"
+              height="100%"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title={`${factory.country} factory location`}
+              className="border-0"
+            />
+          </div>
+        </div>
+      )}
     </article>
   )
 }

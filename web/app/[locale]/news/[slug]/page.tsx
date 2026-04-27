@@ -17,6 +17,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import ArticleToc from '@/components/news/ArticleToc'
 import ArticleShare from '@/components/news/ArticleShare'
 import ArticleCtaCard from '@/components/news/ArticleCtaCard'
+import ReadingProgress from '@/components/news/ReadingProgress'
 import { extractToc } from '@/lib/news/article-utils'
 
 type Params = Promise<{ slug: string; locale: string }>
@@ -79,6 +80,7 @@ export default async function ArticleDetailPage({ params }: { params: Params }) 
 
   return (
     <>
+      <ReadingProgress />
       <JsonLd data={articleSchema(article, locale)} />
       <JsonLd
         data={breadcrumbSchema(locale, [
