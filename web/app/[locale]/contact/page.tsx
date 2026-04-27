@@ -43,15 +43,17 @@ export default async function ContactPage({
         breadcrumbs={[{ href: '/', label: 'Home' }, { label: tNav('contact') }]}
       />
 
-      <section id="Location" className="py-20 md:py-24 bg-[color:var(--color-bg-subtle)]">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-12 max-w-2xl mx-auto">
+      <section id="Location" className="py-24 md:py-32 bg-[color:var(--color-bg-subtle)]">
+        {/* Wider container + tighter side padding so the location cards
+          * dominate the viewport instead of feeling boxed-in. */}
+        <div className="max-w-[1500px] mx-auto px-4 md:px-8">
+          <div className="text-center mb-14 max-w-2xl mx-auto">
             <p className="text-sm font-semibold uppercase tracking-widest text-[color:var(--color-brand-primary)] mb-3">
               {t('locationEyebrow')}
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-black">{t('locationTitle')}</h2>
           </div>
-          <div className="space-y-8">
+          <div className="space-y-12">
             {factories.map((f) => (
               <LocationCard key={f.slug} factory={f} />
             ))}

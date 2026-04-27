@@ -10,9 +10,9 @@ export default async function LocationCard({ factory }: { factory: Factory }) {
       id={factory.slug}
       className="bg-white shadow-[var(--shadow-card)] border-t-4 border-[color:var(--color-brand-primary)] overflow-hidden"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-2">
+      <div className="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[520px]">
         {/* Left — info column */}
-        <div className="p-8 md:p-10 lg:p-12 flex flex-col">
+        <div className="p-10 md:p-12 lg:p-14 flex flex-col justify-center">
           <header className="mb-6">
             <h3 className="text-2xl md:text-3xl font-bold text-black mb-2">
               BASIC {factory.country}
@@ -129,7 +129,7 @@ export default async function LocationCard({ factory }: { factory: Factory }) {
           * presence on tall content (Indonesia card has many departments)
           * and stays large on mobile where it stacks below the info. */}
         {factory.address && (
-          <div className="bg-gray-100 min-h-[360px] lg:min-h-full">
+          <div className="bg-gray-100 min-h-[420px] lg:min-h-full">
             <iframe
               src={`https://maps.google.com/maps?q=${encodeURIComponent(factory.address)}&output=embed`}
               width="100%"
