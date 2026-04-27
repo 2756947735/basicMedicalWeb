@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/lib/i18n/navigation'
 import LocaleSwitcher from './LocaleSwitcher'
+import MobileMenu from './MobileMenu'
 
 export default async function Header({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: 'nav' })
@@ -55,14 +56,10 @@ export default async function Header({ locale }: { locale: string }) {
             <LocaleSwitcher currentLocale={locale} />
           </div>
 
-          <button
-            aria-label="Open menu"
-            className="md:hidden p-2 text-gray-700"
-          >
-            <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
-            </svg>
-          </button>
+          <MobileMenu
+            items={NAV_ITEMS.map(({ href, label }) => ({ href, label }))}
+            currentLocale={locale}
+          />
         </div>
       </header>
     </>
