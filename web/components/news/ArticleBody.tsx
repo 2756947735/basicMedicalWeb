@@ -1,4 +1,5 @@
 import type { ArticleBlock } from '@/lib/content/types'
+import { headingSlug } from '@/lib/news/article-utils'
 
 export default function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
   return (
@@ -7,13 +8,21 @@ export default function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
         switch (block.type) {
           case 'h2':
             return (
-              <h2 key={i} className="mt-10 mb-4 text-2xl md:text-3xl font-bold text-black">
+              <h2
+                key={i}
+                id={headingSlug(block.text, i)}
+                className="mt-10 mb-4 text-2xl md:text-3xl font-bold text-black scroll-mt-24"
+              >
                 {block.text}
               </h2>
             )
           case 'h3':
             return (
-              <h3 key={i} className="mt-8 mb-3 text-xl md:text-2xl font-bold text-black">
+              <h3
+                key={i}
+                id={headingSlug(block.text, i)}
+                className="mt-8 mb-3 text-xl md:text-2xl font-bold text-black scroll-mt-24"
+              >
                 {block.text}
               </h3>
             )

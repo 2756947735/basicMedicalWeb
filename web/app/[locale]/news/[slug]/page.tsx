@@ -14,6 +14,10 @@ import {
 import { buildAlternates } from '@/lib/seo/alternates'
 import { articleSchema, breadcrumbSchema } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/seo/JsonLd'
+import ArticleToc from '@/components/news/ArticleToc'
+import ArticleShare from '@/components/news/ArticleShare'
+import ArticleCtaCard from '@/components/news/ArticleCtaCard'
+import { extractToc } from '@/lib/news/article-utils'
 
 type Params = Promise<{ slug: string; locale: string }>
 
@@ -71,6 +75,7 @@ export default async function ArticleDetailPage({ params }: { params: Params }) 
     vi: 'Tin tức',
   }
   const newsLabel = NEWS_LABEL[locale] ?? 'News'
+  const toc = extractToc(article.body)
 
   return (
     <>
@@ -115,9 +120,9 @@ export default async function ArticleDetailPage({ params }: { params: Params }) 
 
       {article.coverImage && (
         <div className="bg-white">
-          <div className="max-w-4xl mx-auto px-6 -mt-10 md:-mt-12">
+          <div className="max-w-7xl mx-auto px-6 -mt-10 md:-mt-12">
             <div
-              className="aspect-[16/9] bg-gray-200 bg-center bg-cover shadow-[var(--shadow-card)]"
+              className="aspect-[16/9] bg-gray-200 bg-center bg-cover shadow-[var(--shadow-card)] max-w-4xl mx-auto"
               style={{ backgroundImage: `url(${imgSrc(article.coverImage)})` }}
               role="img"
               aria-label={imgAlt(article.coverImage, article.title)}
@@ -126,20 +131,47 @@ export default async function ArticleDetailPage({ params }: { params: Params }) 
         </div>
       )}
 
-      <article className="py-16 md:py-20 bg-white">
-        <div className="max-w-3xl mx-auto px-6">
-          <ArticleBody blocks={article.body} />
+      <section className="py-16 md:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            {/* Left rail — TOC, sticky on desktop. Hidden on mobile/tablet. */}
+            <aside className="hidden lg:block lg:col-span-3">
+              <div className="sticky top-24">
+                <ArticleToc items={toc} locale={locale} />
+              </div>
+            </aside>
 
-          <div className="mt-16 pt-10 border-t border-gray-200">
-            <Link
-              href="/news"
-              className="inline-flex items-center text-sm font-semibold text-[color:var(--color-brand-primary)] hover:text-[color:var(--color-brand-primary-hover)]"
-            >
-              {t('backToAll')}
-            </Link>
+            {/* Center — article body */}
+            <article className="lg:col-span-6">
+              <ArticleBody blocks={article.body} />
+
+              {/* Mobile/tablet share + CTA — show inline below body since
+                * the right rail is hidden at this breakpoint */}
+              <div className="lg:hidden mt-12 space-y-8">
+                <ArticleShare title={article.title} locale={locale} />
+                <ArticleCtaCard locale={locale} />
+              </div>
+
+              <div className="mt-16 pt-10 border-t border-gray-200">
+                <Link
+                  href="/news"
+                  className="inline-flex items-center text-sm font-semibold text-[color:var(--color-brand-primary)] hover:text-[color:var(--color-brand-primary-hover)]"
+                >
+                  {t('backToAll')}
+                </Link>
+              </div>
+            </article>
+
+            {/* Right rail — share + CTA, sticky on desktop, hidden on mobile */}
+            <aside className="hidden lg:block lg:col-span-3">
+              <div className="sticky top-24 space-y-6">
+                <ArticleShare title={article.title} locale={locale} />
+                <ArticleCtaCard locale={locale} />
+              </div>
+            </aside>
           </div>
         </div>
-      </article>
+      </section>
 
       {related.length > 0 && (
         <section className="py-16 bg-[color:var(--color-bg-subtle)]">
