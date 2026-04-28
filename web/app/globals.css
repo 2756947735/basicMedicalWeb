@@ -32,6 +32,14 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Prevents the full-bleed top accent bar (set to 100vw in Header) from
+ * triggering a phantom horizontal scrollbar when a vertical scrollbar
+ * is present. `clip` is preferred over `hidden` because it doesn't
+ * establish a new scroll container — fixed/sticky overlays still work. */
+body {
+  overflow-x: clip;
+}
+
 * {
   box-sizing: border-box;
 }

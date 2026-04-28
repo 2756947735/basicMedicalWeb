@@ -15,10 +15,16 @@ export default async function Header({ locale }: { locale: string }) {
 
   return (
     <>
-      {/* Top gradient accent bar — blue→red, 4px */}
+      {/* Top gradient accent bar — blue→red, 4px. Uses 100vw (not w-full)
+        * so the bar extends across the full viewport including under any
+        * vertical scrollbar; previously a thin gap appeared on the right
+        * because w-full = body content width = viewport − scrollbar.
+        * body has overflow-x:clip in globals.css to absorb the extra
+        * scrollbar-width without triggering a phantom horizontal scroll. */}
       <div
-        className="h-1 w-full"
+        className="h-1"
         style={{
+          width: '100vw',
           backgroundImage:
             'linear-gradient(to right, var(--color-topbar-start), var(--color-topbar-end))',
         }}
