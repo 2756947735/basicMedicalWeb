@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { PostHogProvider } from '@/components/analytics/PostHogProvider'
-import HubSpotScripts from '@/components/analytics/HubSpotScripts'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -65,9 +64,10 @@ export default function RootLayout({
         {enableThirdParty && (
           <>
             <GoogleAnalytics gaId={gaId} />
-            <HubSpotScripts
-              portalId={hubspotPortalId}
-              scriptHost={hubspotScriptHost}
+            <script
+              src={`//${hubspotScriptHost}/${hubspotPortalId}.js`}
+              async
+              defer
             />
           </>
         )}
