@@ -81,8 +81,15 @@ export const allGloveSlugsQuery = /* groq */ `
   *[_type == "gloveProduct" && defined(slug.current)].slug.current
 `
 
+// Articles support a scheduledFor field — when set, the article is hidden
+// from public queries until that datetime passes. Field empty = always
+// visible. Studio-side queries are not affected (Studio uses its own
+// dataset connection without these GROQ filters), so editors can still
+// preview / edit scheduled posts.
+const ARTICLE_VISIBLE = `(!defined(scheduledFor) || scheduledFor <= now())`
+
 export const articlesQuery = /* groq */ `
-  *[_type == "article"] | order(publishedAt desc) {
+  *[_type == "article" && ${ARTICLE_VISIBLE}] | order(publishedAt desc) {
     _id,
     title,
     "slug": slug.current,
@@ -97,7 +104,7 @@ export const articlesQuery = /* groq */ `
 `
 
 export const articleBySlugQuery = /* groq */ `
-  *[_type == "article" && slug.current == $slug][0] {
+  *[_type == "article" && slug.current == $slug && ${ARTICLE_VISIBLE}][0] {
     _id, title, "slug": slug.current, excerpt, category, author, publishedAt,
     "coverImage": coverImage{ "src": asset->url, "alt": alt },
     body, seo
@@ -105,7 +112,7 @@ export const articleBySlugQuery = /* groq */ `
 `
 
 export const allArticleSlugsQuery = /* groq */ `
-  *[_type == "article" && defined(slug.current)].slug.current
+  *[_type == "article" && defined(slug.current) && ${ARTICLE_VISIBLE}].slug.current
 `
 
 export const companyEntitiesQuery = /* groq */ `

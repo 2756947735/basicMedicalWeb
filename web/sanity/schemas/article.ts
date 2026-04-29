@@ -28,6 +28,13 @@ export const article = defineType({
     }),
     defineField({ name: 'author', type: 'localizedString' }),
     defineField({ name: 'publishedAt', type: 'datetime' }),
+    defineField({
+      name: 'scheduledFor',
+      title: '定时发布 · Scheduled For',
+      description:
+        '留空则立即可见;填未来时间则该时间之前在前台不显示。Leave empty to publish immediately. Set a future datetime to delay visibility on the public site.',
+      type: 'datetime',
+    }),
     defineField({ name: 'coverImage', type: 'image', options: { hotspot: true } }),
     defineField({ name: 'body', type: 'localizedBlocks' }),
     defineField({
