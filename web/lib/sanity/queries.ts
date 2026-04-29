@@ -1,5 +1,19 @@
 // GROQ queries — kept terse. Each loader in lib/content/loaders.ts wraps these.
 
+// Market visibility predicate: a content doc is visible to the current
+// visitor when (a) its markets array is empty/undefined (legacy /
+// uncategorised — defaults to global visibility), OR (b) its markets
+// list contains the visitor's market, OR (c) it's flagged 'global'
+// (which is shorthand for "show to everyone"). $market is supplied by
+// the loader from the x-bm-market header set by proxy.ts.
+//
+// Detail-page queries (gloveProductBySlug, articleBySlug) intentionally
+// skip this filter: deep-linked URLs must not 404 just because a
+// visitor's IP doesn't match the doc's market — search engines and
+// shared links would break. Filtering happens only on listing pages
+// and homepage modules.
+const MARKET_VISIBLE = `(!defined(markets) || count(markets) == 0 || $market in markets || "global" in markets)`
+
 export const factoriesQuery = /* groq */ `
   *[_type == "factory"] | order(displayOrder asc, _createdAt asc) {
     _id,
@@ -51,7 +65,7 @@ export const faqsQuery = /* groq */ `
 `
 
 export const gloveProductsQuery = /* groq */ `
-  *[_type == "gloveProduct" $$FILTERS$$] | order(displayOrder asc, _createdAt asc) {
+  *[_type == "gloveProduct" && ${MARKET_VISIBLE} $$FILTERS$$] | order(displayOrder asc, _createdAt asc) {
     _id,
     title,
     "slug": slug.current,
@@ -89,7 +103,7 @@ export const allGloveSlugsQuery = /* groq */ `
 const ARTICLE_VISIBLE = `(!defined(scheduledFor) || scheduledFor <= now())`
 
 export const articlesQuery = /* groq */ `
-  *[_type == "article" && ${ARTICLE_VISIBLE}] | order(publishedAt desc) {
+  *[_type == "article" && ${ARTICLE_VISIBLE} && ${MARKET_VISIBLE}] | order(publishedAt desc) {
     _id,
     title,
     "slug": slug.current,

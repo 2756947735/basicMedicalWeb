@@ -61,6 +61,22 @@ export const gloveProduct = defineType({
     }),
     defineField({ name: 'featured', type: 'boolean', initialValue: false }),
     defineField({ name: 'displayOrder', type: 'number', initialValue: 0 }),
+    defineField({
+      name: 'markets',
+      title: '适用市场 · Markets',
+      description:
+        '不勾任何项 = 所有访客可见（向后兼容）。勾选后,只对所列市场+全球访客显示。Empty = visible to everyone (backwards compat). Once any value set, only those markets and global visitors see it.',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: {
+        list: [
+          { title: '全球 · Global (default)', value: 'global' },
+          { title: '越南 · Vietnam', value: 'vietnam' },
+          { title: '印度尼西亚 · Indonesia', value: 'indonesia' },
+        ],
+      },
+      initialValue: ['global'],
+    }),
     defineField({ name: 'legacyPath', type: 'string' }),
   ],
   preview: {

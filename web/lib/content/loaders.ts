@@ -2,6 +2,7 @@
 // fields; we extract the active locale at mapper time so components stay flat.
 
 import { getLocale } from 'next-intl/server'
+import { headers } from 'next/headers'
 import {
   BUSINESS_ADVANTAGES_DATA,
   COMPANY_VALUES_DATA,
@@ -44,6 +45,26 @@ async function currentLocale(): Promise<Locale> {
     return (await getLocale()) as Locale
   } catch {
     return 'en'
+  }
+}
+
+/**
+ * Reads the visitor's geo-derived market from the x-bm-market header
+ * set by proxy.ts. Defaults to 'global' when:
+ *   - the header is absent (e.g. local dev without the middleware)
+ *   - headers() throws (rare: outside a request context)
+ *   - the value is unrecognised
+ *
+ * Used as $market parameter in MARKET_VISIBLE GROQ predicate.
+ */
+async function currentMarket(): Promise<string> {
+  try {
+    const h = await headers()
+    const m = h.get('x-bm-market')
+    if (m === 'vietnam' || m === 'indonesia' || m === 'global') return m
+    return 'global'
+  } catch {
+    return 'global'
   }
 }
 
@@ -249,12 +270,16 @@ export async function getGloveProducts(options?: {
   featuredOnly?: boolean
   limit?: number
 }): Promise<GloveProduct[]> {
-  const locale = await currentLocale()
+  const [locale, market] = await Promise.all([currentLocale(), currentMarket()])
   const filters: string[] = []
   if (options?.category) filters.push(`&& category == "${options.category}"`)
   if (options?.featuredOnly) filters.push('&& featured == true')
   const query = gloveProductsQuery.replace('$$FILTERS$$', filters.join(' '))
-  const docs = await sanityFetch<any[]>({ query, tags: ['gloveProduct'] })
+  const docs = await sanityFetch<any[]>({
+    query,
+    params: { market },
+    tags: ['gloveProduct'],
+  })
   let items = (docs ?? []).map((d) => mapGloveProduct(d, locale)).sort(sortBy)
   if (options?.limit) items = items.slice(0, options.limit)
   return items
@@ -277,8 +302,12 @@ export async function getCompanyEntities(): Promise<CompanyEntity[]> {
 }
 
 export async function getArticles(options?: { limit?: number }): Promise<Article[]> {
-  const locale = await currentLocale()
-  const docs = await sanityFetch<any[]>({ query: articlesQuery, tags: ['article'] })
+  const [locale, market] = await Promise.all([currentLocale(), currentMarket()])
+  const docs = await sanityFetch<any[]>({
+    query: articlesQuery,
+    params: { market },
+    tags: ['article'],
+  })
   const items = (docs ?? []).map((d) => mapArticle(d, locale))
   return options?.limit ? items.slice(0, options.limit) : items
 }

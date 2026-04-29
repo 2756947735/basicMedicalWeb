@@ -45,6 +45,22 @@ export const article = defineType({
         { name: 'description', type: 'localizedText' },
       ],
     }),
+    defineField({
+      name: 'markets',
+      title: '适用市场 · Markets',
+      description:
+        '不勾任何项 = 所有访客可见。勾选后,只对所列市场+全球访客显示。Leave empty for global visibility.',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: {
+        list: [
+          { title: '全球 · Global (default)', value: 'global' },
+          { title: '越南 · Vietnam', value: 'vietnam' },
+          { title: '印度尼西亚 · Indonesia', value: 'indonesia' },
+        ],
+      },
+      initialValue: ['global'],
+    }),
     defineField({ name: 'legacyPath', type: 'string' }),
   ],
   orderings: [
