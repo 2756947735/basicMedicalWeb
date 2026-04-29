@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { GoogleTagManager } from '@next/third-parties/google'
 import { PostHogProvider } from '@/components/analytics/PostHogProvider'
 import './globals.css'
 
@@ -32,7 +32,11 @@ export default function RootLayout({
   const enableThirdParty =
     process.env.NODE_ENV === 'production' ||
     process.env.NEXT_PUBLIC_ENABLE_THIRD_PARTY_IN_DEV === 'true'
-  const gaId = process.env.NEXT_PUBLIC_GA_ID || 'G-765NWHXRN8'
+  // Intco's parent-org GTM container — funnels BASIC Medical traffic into
+  // the parent group's GA4 / Ads dashboards. Replaces a direct
+  // <GoogleAnalytics gaId="G-765NWHXRN8"> install (BASIC's own property)
+  // because the company decided sub-brand traffic should consolidate.
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-TNGPR8KJ'
   const hubspotPortalId = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID || '245996233'
   const hubspotScriptHost =
     process.env.NEXT_PUBLIC_HUBSPOT_SCRIPT_HOST || 'js-na2.hs-scripts.com'
@@ -63,7 +67,7 @@ export default function RootLayout({
 
         {enableThirdParty && (
           <>
-            <GoogleAnalytics gaId={gaId} />
+            <GoogleTagManager gtmId={gtmId} />
             <script
               src={`//${hubspotScriptHost}/${hubspotPortalId}.js`}
               async
