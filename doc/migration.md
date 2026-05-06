@@ -13,7 +13,7 @@
 | **Sanity CMS** | 内容管理 | Project ID: `oe2ukiu0`<br/>Dataset: `production` | Sanity 账号 | https://www.sanity.io/manage/personal/project/oe2ukiu0 |
 | **Google Analytics 4** | 流量分析 | Measurement ID: `G-765NWHXRN8` | Google 账号 `intcoclaude002@gmail.com` | https://analytics.google.com |
 | **PostHog** | 行为分析 / Session Replay | Project ID: `403748`<br/>API Key: `phc_AP3kkzyQS5scDkdDNyLqgPkiwRaAyFsQ86nfEiBFxUE7`<br/>Region: US Cloud | 公司账号 | https://us.posthog.com/project/403748 |
-| **HubSpot** | CRM / 表单 / 聊天 | Portal ID: `245996233`（NA2 数据中心）<br/>Form GUID: `279ceea0-f5b7-4c32-bd6f-f952530df2a0` | 同上 Google | https://app-na2.hubspot.com/contacts/245996233 |
+| **HubSpot** | CRM / 表单 / 聊天 | Portal ID: `242572787`（NA2 数据中心）<br/>Form GUID: `362ae80d-4806-4673-a299-1ff3b016cf99` | 公司账号 | https://app-na2.hubspot.com/contacts/242572787 |
 
 ---
 
@@ -139,10 +139,10 @@ TA 跟着场景 A 的步骤把开发环境跑起来。
 | 文件 | 行 | 当前值 |
 |------|---|-------|
 | `web/app/layout.tsx` | `gaId` 默认值 | `G-765NWHXRN8` |
-| `web/app/layout.tsx` | `hubspotPortalId` 默认值 | `245996233` |
+| `web/app/layout.tsx` | `hubspotPortalId` 默认值 | `242572787` |
 | `web/app/layout.tsx` | `hubspotScriptHost` 默认值 | `js-na2.hs-scripts.com` |
 | `web/app/layout.tsx` | `posthogKey` 默认值 | `phc_uvqdZBA5...` |
-| `web/components/contact/ContactForm.tsx` | `portalId`、`formId` 默认值 | 同上 + `279ceea0...` |
+| `web/components/contact/ContactForm.tsx` | `portalId`、`formId` 默认值 | 同上 + `362ae80d...` |
 | `web/components/lead/LeadPopup.tsx` | `portalId`、`formId` 默认值 | 同上 |
 | `web/.env.example` | 所有 `NEXT_PUBLIC_*` 占位值 | — |
 | `web/scripts/upload-images-to-sanity.mjs` | `PROJECT_ID` 默认值 | `oe2ukiu0` |
@@ -172,9 +172,9 @@ NEXT_PUBLIC_GA_ID=G-765NWHXRN8
 NEXT_PUBLIC_POSTHOG_KEY=phc_uvqdZBA5...
 NEXT_PUBLIC_POSTHOG_HOST=/ingest
 NEXT_PUBLIC_POSTHOG_UI_HOST=https://us.posthog.com
-NEXT_PUBLIC_HUBSPOT_PORTAL_ID=245996233
+NEXT_PUBLIC_HUBSPOT_PORTAL_ID=242572787
 NEXT_PUBLIC_HUBSPOT_SCRIPT_HOST=js-na2.hs-scripts.com
-NEXT_PUBLIC_HUBSPOT_CONTACT_FORM_ID=279ceea0-f5b7-4c32-bd6f-f952530df2a0
+NEXT_PUBLIC_HUBSPOT_CONTACT_FORM_ID=362ae80d-4806-4673-a299-1ff3b016cf99
 ```
 
 ⚠️ **`SANITY_API_TOKEN` 是**唯一不能进代码的写权限 token，只能放 Vercel env。如果迁 Vercel project，记得手动复制。

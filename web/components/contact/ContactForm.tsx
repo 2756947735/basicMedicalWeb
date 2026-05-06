@@ -57,10 +57,10 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
     }
 
     const portalId =
-      process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID || '245996233'
+      process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID || '242572787'
     const formId =
       process.env.NEXT_PUBLIC_HUBSPOT_CONTACT_FORM_ID ||
-      '279ceea0-f5b7-4c32-bd6f-f952530df2a0'
+      '362ae80d-4806-4673-a299-1ff3b016cf99'
 
     // HubSpot Forms Submissions API v3 — universal endpoint, auto-routes by portal.
     const endpoint = `https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formId}`

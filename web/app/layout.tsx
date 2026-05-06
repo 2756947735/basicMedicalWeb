@@ -37,7 +37,7 @@ export default function RootLayout({
   // <GoogleAnalytics gaId="G-765NWHXRN8"> install (BASIC's own property)
   // because the company decided sub-brand traffic should consolidate.
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID || 'GTM-TNGPR8KJ'
-  const hubspotPortalId = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID || '245996233'
+  const hubspotPortalId = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID || '242572787'
   const hubspotScriptHost =
     process.env.NEXT_PUBLIC_HUBSPOT_SCRIPT_HOST || 'js-na2.hs-scripts.com'
   const posthogKey =
