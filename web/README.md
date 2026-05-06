@@ -36,5 +36,5 @@ node migrate.mjs          # scrape live basicmedical.com + seed Sanity
 | Service | ID | Purpose |
 |---|---|---|
 | GTM | `GTM-TNGPR8KJ` (Intco parent container) | Page views, GA4, Ads — managed by Intco marketing |
-| PostHog | `phc_uvqdZBA5...` (US, /ingest reverse-proxy) | Behavior, replays, web vitals |
+| PostHog | `phc_AP3kkzyQS5...` (US, /ingest reverse-proxy) | Behavior, replays, web vitals |
 | HubSpot | Portal `245996233` (NA2) | Forms, CRM, Chat |

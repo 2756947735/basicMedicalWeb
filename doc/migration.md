@@ -12,7 +12,7 @@
 | **Vercel** | 部署 + CDN | Project: `basicmedical`<br/>Team: `2756947735-2196's projects`（Hobby 免费版） | 同上 | https://vercel.com/2756947735-2196s-projects/basicmedical |
 | **Sanity CMS** | 内容管理 | Project ID: `oe2ukiu0`<br/>Dataset: `production` | Sanity 账号 | https://www.sanity.io/manage/personal/project/oe2ukiu0 |
 | **Google Analytics 4** | 流量分析 | Measurement ID: `G-765NWHXRN8` | Google 账号 `intcoclaude002@gmail.com` | https://analytics.google.com |
-| **PostHog** | 行为分析 / Session Replay | Project ID: `393833`<br/>API Key: `phc_uvqdZBA5vFizQuDXD8fz4KWxHcKLQfp3Uccvvyy3rjAA`<br/>Region: US Cloud | 同上 Google | https://us.posthog.com/project/393833 |
+| **PostHog** | 行为分析 / Session Replay | Project ID: `403748`<br/>API Key: `phc_AP3kkzyQS5scDkdDNyLqgPkiwRaAyFsQ86nfEiBFxUE7`<br/>Region: US Cloud | 公司账号 | https://us.posthog.com/project/403748 |
 | **HubSpot** | CRM / 表单 / 聊天 | Portal ID: `245996233`（NA2 数据中心）<br/>Form GUID: `279ceea0-f5b7-4c32-bd6f-f952530df2a0` | 同上 Google | https://app-na2.hubspot.com/contacts/245996233 |
 
 ---

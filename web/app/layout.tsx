@@ -42,7 +42,7 @@ export default function RootLayout({
     process.env.NEXT_PUBLIC_HUBSPOT_SCRIPT_HOST || 'js-na2.hs-scripts.com'
   const posthogKey =
     process.env.NEXT_PUBLIC_POSTHOG_KEY ||
-    'phc_uvqdZBA5vFizQuDXD8fz4KWxHcKLQfp3Uccvvyy3rjAA'
+    'phc_AP3kkzyQS5scDkdDNyLqgPkiwRaAyFsQ86nfEiBFxUE7'
   // Same-origin reverse-proxy path, declared in next.config.ts.
   const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST || '/ingest'
   const posthogUiHost =
